@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://eliza-05.github.io/sitemap.xml

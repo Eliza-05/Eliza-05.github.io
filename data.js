@@ -10,8 +10,8 @@ window.EC = {
     "Automating processes. Engineering possibilities.",
     "From data to decisions, from ideas to systems."
   ],
-  support: "I build software that connects intelligence, data and automation, from architecture to application.",
-  context: "Systems Engineer · Escuela Colombiana de Ingeniería Julio Garavito · Bogotá, Colombia",
+  support: "Connecting software, AI, data and automation to engineer solutions for real-world challenges.",
+  context: "Systems Engineering · Artificial Intelligence · Based in Bogotá, Colombia",
   status: "Open to new opportunities",
   value: "I work across the whole life of a system: understanding the problem, shaping the requirements, designing the architecture, building and integrating services, and making sure it can be tested, secured and deployed. Most of my projects were built with teams, some of them interdisciplinary, and several were recognized in competitions and courses.",
   email: "elizabethcorreasuarez@gmail.com",
@@ -26,9 +26,10 @@ window.EC = {
       "Automatizar procesos. Diseñar posibilidades.",
       "De los datos a las decisiones, de las ideas a los sistemas."
     ],
-    support: "Construyo software que conecta inteligencia, datos y automatización, desde la arquitectura hasta la aplicación.",
-    context: "Ingeniera de Sistemas · Escuela Colombiana de Ingeniería Julio Garavito · Bogotá",
+    support: "Conectando software, IA, datos y automatización para construir soluciones de ingeniería frente a desafíos reales.",
+    context: "Ingeniería de Sistemas · Inteligencia Artificial · Bogotá, Colombia",
     status: "Abierta a nuevas oportunidades",
+    about0: "Con formación académica en Ingeniería de Sistemas en la Escuela Colombiana de Ingeniería Julio Garavito, integro ingeniería de software, inteligencia artificial, datos y automatización para construir soluciones tecnológicas innovadoras. En 2026 recibí la Beca de Excelencia Académica.",
     nav: { work: "Proyectos", awards: "Reconocimientos", expertise: "Capacidades", about: "Sobre mí", contact: "Contacto", resume: "Hoja de vida" }
   },
   nav: { work: "Work", awards: "Awards", expertise: "Expertise", about: "About", contact: "Contact", resume: "Resume" },
@@ -56,7 +57,7 @@ window.EC = {
   ],
 
   about: [
-    "I'm Elizabeth Correa Suárez, a Systems Engineer from Escuela Colombiana de Ingeniería Julio Garavito in Bogotá, Colombia. In 2026 I received the Academic Excellence Scholarship.",
+    "With an academic background in Systems Engineering from Escuela Colombiana de Ingeniería Julio Garavito, I bring together software engineering, artificial intelligence, data and automation to build innovative technology solutions. In 2026 I received the Academic Excellence Scholarship.",
     "I'm drawn to problems where software has to understand something about the real world: a pipeline that needs protection, a table that must be free right now, a bill that just arrived by email. That is why my work moves between software architecture, AI, data and automation, and why most of it has been built with teams, sometimes with people from other disciplines.",
     "I care about what happens after the demo: how a system behaves under load, how it holds up against threats, and whether a model is as reliable as it sounds."
   ],
@@ -73,7 +74,7 @@ window.EC = {
 
   projects: [
     { id: "geoprioriza", name: "GeoPrioriza", home: true, order: 1,
-      subtitle: "Turning geotechnical data into defensible investment decisions",
+      subtitle: "Decision intelligence for infrastructure.",
       card: "An interdisciplinary decision-support prototype that ranks geotechnical protection works for gas pipelines by risk, cost and budget.",
       badge: "3rd Place · Solucionatón 10X", year: "2026", team: "Interdisciplinary team of 4", kind: "Team",
       metric: { value: "3rd / 28", label: "teams at Solucionatón 10X", type: "Team" },
@@ -90,7 +91,7 @@ window.EC = {
       links: [{ label: "Institutional news", url: "https://www.escuelaing.edu.co/es/noticias/estudiantes-de-la-escuela-obtuvieron-el-tercer-lugar-en-solucionaton-10x-de-connect-bogota/" }] },
 
     { id: "notihouse", name: "NotiHouse-Pal", home: true, order: 2,
-      subtitle: "Household and rental management where AI proposes and people decide",
+      subtitle: "Intelligent property management through hyperautomation.",
       card: "A hyperautomation platform that centralizes bills, rentals and contracts, extracts data from PDFs and voice notes with AI, and keeps a person in control of every decision.",
       badge: "Outstanding Project · Hyperautomation", year: "2026", team: "Team of 4", kind: "Team",
       metric: { value: "100%", label: "of AI proposals reviewed by a person", type: "Design rule" },
@@ -106,7 +107,7 @@ window.EC = {
       links: [{ label: "Code", url: "https://github.com/Eliza-05/notihouse-pal" }] },
 
     { id: "ecixpress", name: "ECIxpress v2", home: true, order: 3,
-      subtitle: "Pre-orders and digital payments for a university campus",
+      subtitle: "Engineering seamless campus commerce.",
       card: "A platform of eight event-driven microservices that lets the university community pre-order, pay digitally and pick up with a QR code.",
       badge: "Winning Project · Software Development", year: "2026", team: "Team project", kind: "Team",
       metric: { value: "8", label: "event-driven microservices", type: "Team" },
@@ -123,7 +124,7 @@ window.EC = {
       links: [{ label: "Organization", url: "https://github.com/ECIEXPRESSV2" }] },
 
     { id: "securedeps", name: "SecureDeps", home: true, order: 4,
-      subtitle: "A DevSecOps pipeline that finds vulnerable dependencies and fixes them",
+      subtitle: "Automated security throughout the software lifecycle.",
       card: "Automated security on every pull request: static analysis, secret detection, dependency scanning, SBOM generation and automatic remediation.",
       badge: "1st Place · Security Seminar", year: "2026", team: "Team of 4", kind: "Team",
       metric: { value: "≈ 2–5 min", label: "from vulnerable dependency to fix (demo cycle)", type: "Demo" },
@@ -139,7 +140,7 @@ window.EC = {
       links: [{ label: "Code", url: "https://github.com/Eliza-05/SecureDeps" }, { label: "Dashboard", url: "https://eliza-05.github.io/SecureDeps/dashboard/" }] },
 
     { id: "logiflow", name: "LogiFlow", home: true, order: 5,
-      subtitle: "Cloud-native routing and real-time fleet management",
+      subtitle: "Intelligent logistics. Connected in real time.",
       card: "Route optimization, nine microservices, live fleet tracking, a driver app and a dispatch console, deployed on Azure.",
       badge: "Best Software Architecture Project", year: "2026", team: "Engineering team", kind: "Team",
       metric: { value: "2.81 s", label: "P95 response at 50 concurrent users", type: "Team" },
@@ -156,7 +157,7 @@ window.EC = {
       links: [{ label: "Organization", url: "https://github.com/Logiflow-Gavilanes-ECI" }] },
 
     { id: "smarthome", name: "SmartHome Valuator", home: true, order: 6,
-      subtitle: "From housing data to a multi-tenant valuation product",
+      subtitle: "Turning housing data into predictive intelligence.",
       card: "An end-to-end machine learning product that estimates sale and rental prices of homes in Bogotá, served to business clients through a multi-tenant API and dashboard.",
       badge: null, year: "2026", team: "Individual project", kind: "Individual",
       metric: { value: "R² 0.96", label: "sale model · variance explained on test set", type: "Individual" },
