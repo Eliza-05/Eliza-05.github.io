@@ -53,8 +53,11 @@ a.cs-back{text-decoration:none}
 .next span{font-size:13px;color:var(--mut)}.next b{font-size:22px;letter-spacing:-.03em}
 footer{max-width:1100px;margin:0 auto;padding:0 20px 40px;font-size:13px;color:var(--mut)}footer a{color:inherit;font-weight:600}
 </style>
+<link rel="stylesheet" href="../../obsidian.css">
+<script src="../../theme.js"></script>
 </head>
-<body>
+<body class="standalone-case">
+<button class="theme-toggle theme-fallback" data-theme-toggle aria-label="Switch to light theme" type="button"></button>
 <main><article class="case" id="case">
 ${body}
 <a class="next" href="../${next.id}/"><span>Next case study</span><b>${esc(next.name)} →</b></a>

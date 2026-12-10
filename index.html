@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="fonts.css">
 <link rel="preload" as="image" href="img/elizabeth.webp" type="image/webp">
 <link rel="stylesheet" href="lab.css"><link rel="stylesheet" href="concept.css"><link rel="stylesheet" href="extras.css">
-<script>document.documentElement.classList.add('js')</script>
+<script src="theme.js"></script><script>document.documentElement.classList.add('js')</script>
 <style>
 /* tokens: warm pearl taken from the photo backdrop, graphite ink, one iridescent signature reserved for glass */
 :root{--bg:#f4f1ec;--bg2:#ebe7e0;--ink:#141518;--mut:#54565c;--card:#fffdfa;--line:rgba(20,21,24,.09);--acc:#2b62f0;
@@ -271,6 +271,7 @@ footer{padding:30px 0 80px;color:var(--mut);font-size:13px;text-align:center}
 .rm .stmt .w{opacity:1!important}
 .rm .aw .crown .seal .lf{opacity:1!important;transform:none!important}.rm .aw .crown h3{animation:none}
 </style>
+<link rel="stylesheet" href="obsidian.css">
 </head>
 <body class="refract" data-title="Elizabeth Correa Suárez">
 <a class="skip" href="#work">Skip to work</a>
@@ -278,20 +279,21 @@ footer{padding:30px 0 80px;color:var(--mut);font-size:13px;text-align:center}
   <filter id="gnLens" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feImage id="gnMap" preserveAspectRatio="none" result="m"/><feDisplacementMap in="SourceGraphic" in2="m" scale="40" xChannelSelector="R" yChannelSelector="G"/></filter>
 </svg>
 <nav class="gnav hide-on-case" id="gnav" aria-label="Main"><span class="drop" id="gdrop" aria-hidden="true"></span>
-  <a href="#work">Work</a><a href="#awards" class="opt">Awards</a><a href="#about" class="opt">About</a><a href="#contact">Contact</a><button class="sk" type="button" id="skb" aria-label="Search projects, skills and awards" aria-haspopup="dialog"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><kbd>⌘K</kbd></button><a class="cv" href="#contact" data-cv>Résumé</a><span class="prog" id="prog" aria-hidden="true"></span></nav>
+  <a href="#work">Work</a><a href="#expertise" class="opt">Expertise</a><a href="#awards" class="opt">Awards</a><a href="#about" class="opt">About</a><a href="#contact">Contact</a><button class="sk" type="button" id="skb" aria-label="Search projects, skills and awards" aria-haspopup="dialog"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><kbd>⌘K</kbd></button><a class="cv" href="#contact" data-cv>Résumé</a><button class="theme-toggle" data-theme-toggle aria-label="Switch to light theme" type="button"></button><span class="prog" id="prog" aria-hidden="true"></span></nav>
+<button class="theme-toggle theme-fallback" data-theme-toggle aria-label="Switch to light theme" type="button"></button>
 <main id="main">
   <section class="hero" id="top" data-tone="light">
-    <div class="drop-lens" id="dl" aria-hidden="true"></div>
+    
     <div class="wrapc grid">
       <div class="copy">
-        <p class="kick rv" style="--d:.1s">Systems Engineering · Artificial Intelligence</p>
+        <p class="kick rv" style="--d:.1s">Systems Engineer · Artificial Intelligence</p>
         <h1 id="h1" aria-label="Elizabeth Correa Suárez"><span class="ln" aria-hidden="true">Elizabeth</span><span class="ln l2" aria-hidden="true">Correa Suárez</span></h1>
         <p class="phr rv" style="--d:.7s" id="phr">Engineering intelligence into software.</p>
         <p class="sup rv" style="--d:.8s">Connecting software, AI, data and automation to engineer solutions for real-world challenges.</p>
-        <div class="ctas rv" style="--d:.9s"><a class="btn p mg" href="#work">Explore my work <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn s" href="#contact" data-cv>Download CV</a></div>
+        <div class="ctas rv" style="--d:.9s"><a class="btn p mg" href="#work">Explore my work <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn s" href="#contact" data-cv>Download CV</a></div><p class="hero-status rv" style="--d:1s"><i></i>Open to new opportunities</p>
       </div>
       <div class="pf" id="pf">
-        <div class="rim" aria-hidden="true"></div>
+        <svg class="orbital" viewBox="0 0 480 600" aria-hidden="true"><g fill="none" stroke="var(--acc)" stroke-width=".8"><ellipse cx="240" cy="300" rx="213" ry="275" opacity=".16"/><ellipse cx="240" cy="300" rx="228" ry="287" opacity=".09"/><path d="M40 190h400M40 410h400M120 35v530M360 35v530" opacity=".08" stroke-dasharray="3 8"/></g><g class="orbit-ring"><circle cx="240" cy="25" r="4" fill="var(--acc)"/><circle cx="240" cy="575" r="2" fill="var(--acc)" opacity=".5"/></g><g class="orbit-ring reverse"><circle cx="28" cy="300" r="2.5" fill="var(--acc)" opacity=".8"/><circle cx="452" cy="300" r="2" fill="var(--acc)" opacity=".5"/></g></svg><div class="rim" aria-hidden="true"></div>
         <div class="arch"><picture><source srcset="img/elizabeth.webp" type="image/webp"><img src="img/elizabeth.jpg" alt="Portrait of Elizabeth Correa Suárez" width="600" height="800" fetchpriority="high"></picture></div>
         <span class="chip c1" aria-hidden="true"><i></i>Artificial Intelligence</span>
         <span class="chip c2" aria-hidden="true"><i></i>Data &amp; Automation</span>
@@ -318,18 +320,22 @@ footer{padding:30px 0 80px;color:var(--mut);font-size:13px;text-align:center}
     <div class="flow" id="flowbox" aria-hidden="true"><svg viewBox="0 0 700 500" id="flow"></svg><span class="cap"><i></i><span id="cap">Step 1 of 4 · Ideas</span></span></div>
   </div></div></section>
 
-  <section class="sec" id="awards"><div class="wrapc">
-    <div class="sh rv"><h2>Six<br>recognitions.</h2><p>An academic excellence scholarship, an inter-university podium and four course recognitions, all in 2026.</p></div>
-    <div class="aw" id="aw"></div>
-  </div></section>
-
   <section class="sec" id="work"><div class="wrapc">
-    <div class="sh rv"><h2>Selected<br>work.</h2><div class="seg" id="seg" role="group" aria-label="Filter projects"><span class="pip" id="pip" aria-hidden="true"></span><button aria-pressed="true" data-f="all">All</button><button aria-pressed="false" data-f="AI">AI</button><button aria-pressed="false" data-f="Data">Data</button><button aria-pressed="false" data-f="Distributed">Architecture</button><button aria-pressed="false" data-f="Automation">Automation</button></div></div>
+    <div class="sh rv"><div><span class="section-kicker">02 / Selected projects</span><h2>Engineering<br>in action.</h2></div><div class="seg" id="seg" role="group" aria-label="Filter projects"><span class="pip" id="pip" aria-hidden="true"></span><button aria-pressed="true" data-f="all">All</button><button aria-pressed="false" data-f="AI">AI</button><button aria-pressed="false" data-f="Data">Data</button><button aria-pressed="false" data-f="Distributed">Architecture</button><button aria-pressed="false" data-f="Automation">Automation</button></div></div>
     <p class="sr" id="fstat" aria-live="polite"></p>
     <div class="pg" id="pg"></div>
     <div class="spx rv"><button class="btn s" type="button" id="spb"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="7" height="12" rx="2" transform="skewY(-8)"/><rect x="14" y="6" width="7" height="12" rx="2" transform="skewY(8)"/></svg>Explore in space</button><span>An optional spatial gallery of all eight case studies.</span></div>
     <div class="more" id="more"><h3 class="rv">More case studies</h3><div class="mg2" id="mcards"></div></div>
     <div class="lib" id="library"><div class="lh rv"><h3>Project library</h3><div class="lf2" id="lf2" role="group" aria-label="Filter library"></div></div><p class="sr" id="lstat" aria-live="polite"></p><div class="lg" id="lgrid"></div></div>
+  </div></section>
+
+  <section class="sec" id="expertise"><div class="wrapc">
+    <div class="sh rv"><div><span class="section-kicker">03 / Applied expertise</span><h2>Technical<br>ecosystem.</h2></div><p>Explore my capabilities through the technologies and projects where I applied them.</p></div>
+    <div class="expertise-grid rv"><div class="expertise-list" id="expertise-list" aria-label="Technical capabilities"></div><div class="expertise-detail" id="expertise-detail" aria-live="polite"></div></div>
+  </div></section>
+  <section class="sec" id="awards"><div class="wrapc">
+    <div class="sh rv"><div><span class="section-kicker">04 / Awards &amp; recognition</span><h2>Recognized<br>excellence.</h2></div><p>An academic excellence scholarship, an inter-university podium and four course recognitions, all in 2026.</p></div>
+    <div class="aw" id="aw"></div>
   </div></section>
 
   <section class="sec" id="about"><div class="wrapc ab">
@@ -365,12 +371,12 @@ $$('.rv').forEach(el=>io.observe(el));
 const nav=$('#gnav'), gd=$('#gdrop'), links=[...nav.querySelectorAll('a:not(.cv)')];
 C.lens(nav,'gnMap',{bevel:16});
 function place(a){ if(!a||a.offsetParent===null){ gd.style.opacity='0'; return; } gd.style.opacity='1'; const n=nav.getBoundingClientRect(), r=a.getBoundingClientRect(); gd.style.left=(r.left-n.left)+'px'; gd.style.width=r.width+'px'; }
-const secs=['awards','work','about','contact'].map(id=>document.getElementById(id));
+const secs=['work','expertise','awards','about','contact'].map(id=>document.getElementById(id));
 
 /* statement words, story, timeline: all driven by native scroll position (nothing is pinned or captured) */
 const st=$('#stmt'); st.innerHTML=st.textContent.split(' ').map(w=>`<span class="w">${w}</span>`).join(' '); const words=$$('#stmt .w');
 const story=$('#story'), stepsEl=$$('#steps .st'), bars=[0,1,2,3].map(i=>document.getElementById('b'+i)); const NS=4;
-const SC=['#e0893a','#2b62f0','#8b5cf6','#2fb67c'], SN=['Ideas','Systems','Intelligence','Impact'], tabs=$$('.story .tabs span'), flowbox=$('#flowbox'); let lastK=0;
+const SC=['#ac91df','#ab91e7','#b5a1fa','#bea8ef'], SN=['Ideas','Systems','Intelligence','Impact'], tabs=$$('.story .tabs span'), flowbox=$('#flowbox'); let lastK=0;
 function setStep(k){ stepsEl.forEach((s,i)=>s.classList.toggle('on',i===k)); tabs.forEach((t,i)=>t.classList.toggle('on',i===k)); story.style.setProperty('--sc',SC[k]); $('#cap').textContent=`Step ${k+1} of ${NS} · ${SN[k]}`;
   if(k!==lastK&&!R&&flowbox.animate) flowbox.animate([{transform:'scale(1)'},{transform:'scale(1.025)'},{transform:'scale(1)'}],{duration:520,easing:'cubic-bezier(.3,1.4,.4,1)'}); lastK=k; }
 const tl=$('#tl');
@@ -380,7 +386,7 @@ function frame(){
   nav.style.setProperty('--p',(scrollY/(doc.scrollHeight-H||1)).toFixed(4)); document.body.style.setProperty('--fade',clamp(scrollY/240,0,1).toFixed(2)); doc.classList.toggle('past',scrollY>H*.6);
   let cur=null; secs.forEach(s=>{ if(s.getBoundingClientRect().top<H*.45) cur=s; });
   const a=cur&&links.find(l=>l.getAttribute('href')==='#'+cur.id); links.forEach(l=>l.toggleAttribute('aria-current',l===a)); place(a);
-  const probe=nav.getBoundingClientRect().bottom-20; const under=$$('[data-tone]').find(s=>{const r=s.getBoundingClientRect(); return r.top<=probe&&r.bottom>probe;}); nav.classList.toggle('dark',!!under&&under.dataset.tone==='dark');
+  const probe=nav.getBoundingClientRect().bottom-20; const under=$$('[data-tone]').find(s=>{const r=s.getBoundingClientRect(); return r.top<=probe&&r.bottom>probe;}); nav.classList.toggle('dark',document.documentElement.dataset.theme==='dark');
   if(R) return;
   // statement: each word lights as the paragraph crosses the screen
   const sr=st.getBoundingClientRect(), sp=clamp((H*.8-sr.top)/(sr.height+H*.35),0,1);
@@ -422,26 +428,15 @@ addEventListener('scroll',onScroll,{passive:true}); addEventListener('resize',on
   if(R) flowSet(1);
 })();
 
-/* hero: glass drop magnifier (an inert, scaled clone of the hero inside the drop; works in every browser) */
-const dl=$('#dl'), hero=$('.hero'); const MAG=1.3;
-const mag=hero.cloneNode(true); mag.removeAttribute('id'); mag.classList.add('mag'); mag.setAttribute('aria-hidden','true'); mag.setAttribute('inert',''); mag.querySelector('.drop-lens').remove(); mag.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id')); mag.querySelectorAll('img').forEach(i=>{i.removeAttribute('fetchpriority'); i.alt='';}); dl.appendChild(mag);
-const magPh=mag.querySelector('.phr'), magPf=mag.querySelector('.pf');
-function magSync(){ const r=hero.getBoundingClientRect(), x=parseFloat(dl.style.getPropertyValue('--x'))||0, y=parseFloat(dl.style.getPropertyValue('--y'))||0, rad=dl.offsetWidth/2;
-  mag.style.width=r.width+'px'; mag.style.height=r.height+'px'; mag.style.transform=`translate(${rad-x*MAG}px,${rad-y*MAG}px) scale(${MAG})`; magPh.textContent=$('#phr').textContent;
-  ['--rx','--ry','--px','--py','--gx','--gy','--mx','--my'].forEach(v=>magPf.style.setProperty(v,pf.style.getPropertyValue(v))); }
-const pf=$('#pf');
-const hr=()=>hero.getBoundingClientRect(); dl.style.setProperty('--x',hr().width*.25+'px'); dl.style.setProperty('--y',hr().height*.5+'px');
-let touched=false; hero.addEventListener('pointermove',()=>touched=true,{once:true});
-const copyBox=()=>{ const c=hero.querySelector('.copy').getBoundingClientRect(), h=hr(); return {l:c.left-h.left,r:c.right-h.left,t:c.top-h.top,b:c.bottom-h.top}; };
-if(!R&&fine) (function drift(t){ if(!touched){ const r=hr(), cb=copyBox(); dl.style.setProperty('--x',(cb.l+(cb.r-cb.l)*(.5+.32*Math.sin(t/2600)))+'px'); dl.style.setProperty('--y',(r.height*(.5+.1*Math.sin(t/1900)))+'px'); magSync(); requestAnimationFrame(drift); } })(0);
-if(fine){ hero.addEventListener('pointermove',e=>{ const r=hero.getBoundingClientRect(); dl.style.setProperty('--x',(e.clientX-r.left)+'px'); dl.style.setProperty('--y',(e.clientY-r.top)+'px'); dl.classList.toggle('off',!!e.target.closest('.pf')||(e.clientX-r.left)>copyBox().r+40);
-    if(!R){ const nx=(e.clientX-r.left)/r.width-.5, ny=(e.clientY-r.top)/r.height-.5; pf.style.setProperty('--ry',(nx*10).toFixed(2)+'deg'); pf.style.setProperty('--rx',(-ny*8).toFixed(2)+'deg'); pf.style.setProperty('--px',(-nx*10).toFixed(1)+'px'); pf.style.setProperty('--py',(-ny*8).toFixed(1)+'px'); pf.style.setProperty('--gx',(30+nx*60)+'%'); pf.style.setProperty('--gy',(12+ny*30)+'%'); pf.style.setProperty('--mx',nx.toFixed(3)); pf.style.setProperty('--my',ny.toFixed(3)); }
-    magSync(); });
-  hero.addEventListener('pointerleave',()=>{ ['--rx','--ry','--px','--py','--mx','--my'].forEach(v=>pf.style.removeProperty(v)); });
-  hero.addEventListener('pointerdown',()=>dl.style.setProperty('--s',.88)); addEventListener('pointerup',()=>dl.style.setProperty('--s',1)); }
-else if(R){ dl.style.display='none'; }
-addEventListener('resize',magSync); magSync();
-
+/* restrained pointer parallax for the portrait, without obscuring the name */
+const hero=$('.hero'), pf=$('#pf');
+if(fine&&!R){
+  hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect(), nx=clamp((e.clientX-r.left)/r.width-.5,-.5,.5), ny=clamp((e.clientY-r.top)/r.height-.5,-.5,.5);
+    pf.style.setProperty('--ry',(nx*6).toFixed(2)+'deg');pf.style.setProperty('--rx',(-ny*5).toFixed(2)+'deg');
+    pf.style.setProperty('--px',(-nx*7).toFixed(1)+'px');pf.style.setProperty('--py',(-ny*5).toFixed(1)+'px');
+    pf.style.setProperty('--gx',(30+nx*60)+'%');pf.style.setProperty('--gy',(12+ny*30)+'%');pf.style.setProperty('--mx',nx.toFixed(3));pf.style.setProperty('--my',ny.toFixed(3));});
+  hero.addEventListener('pointerleave',()=>['--rx','--ry','--px','--py','--mx','--my'].forEach(v=>pf.style.removeProperty(v)));
+}
 /* tilt with glare for awards and projects (pointer only) */
 function tilt(el,max=6){ if(!fine||R) return; el.classList.add('tilt');
   el.addEventListener('pointermove',e=>{ const r=el.getBoundingClientRect(), nx=(e.clientX-r.left)/r.width, ny=(e.clientY-r.top)/r.height; el.style.setProperty('--ry',((nx-.5)*max).toFixed(2)+'deg'); el.style.setProperty('--rx',(-(ny-.5)*max).toFixed(2)+'deg'); el.style.setProperty('--gx',(nx*100)+'%'); el.style.setProperty('--gy',(ny*100)+'%'); el.style.setProperty('--ga',.35); });
@@ -518,5 +513,6 @@ $('#cv').addEventListener('click',e=>{ e.currentTarget.textContent='The PDFs wil
 frame();
 })();
 </script>
+<script src="expertise.js"></script>
 </body>
 </html>

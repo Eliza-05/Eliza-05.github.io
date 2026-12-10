@@ -63,7 +63,7 @@
   function palette() {
     const box = $('#pal'), btn = $('#skb');
     const items = [];
-    [['Selected work', '#work'], ['Awards', '#awards'], ['Project library', '#library'], ['About', '#about'], ['Contact', '#contact']].forEach(([t, h]) => items.push({ g: 'Sections', t, s: '', go: () => { document.querySelector(h).scrollIntoView({ behavior: K.R ? 'auto' : 'smooth' }); } }));
+    [['Selected work', '#work'], ['Technical ecosystem', '#expertise'], ['Awards', '#awards'], ['Project library', '#library'], ['About', '#about'], ['Contact', '#contact']].forEach(([t, h]) => items.push({ g: 'Sections', t, s: '', go: () => { document.querySelector(h).scrollIntoView({ behavior: K.R ? 'auto' : 'smooth' }); } }));
     CASES.forEach(p => items.push({ g: 'Case studies', t: p.name, s: p.subtitle, kw: [p.card, p.stack.join(' '), p.tags.join(' '), p.badge || ''].join(' '), dot: PV.accent[p.id], go: () => openCase(p.id) }));
     EC.awards.forEach(a => items.push({ g: 'Awards', t: a.title, s: a.project && C.byId[a.project] ? C.byId[a.project].name : a.org, kw: a.org + ' ' + a.year, go: () => a.project ? openCase(a.project) : $('#awards').scrollIntoView({ behavior: K.R ? 'auto' : 'smooth' }) }));
     (EC.capabilities || []).forEach(c => { const ps = (c.projects || []).map(id => C.byId[id]).filter(Boolean); items.push({ g: 'Skills', t: c.name, s: c.tech.slice(0, 5).join(' · '), kw: c.text + ' ' + c.tech.join(' '), q: c.tech[0] && ps.length ? null : null, go: () => setQ(c.name), keep: true, rel: ps.map(p => p.id) }); });
