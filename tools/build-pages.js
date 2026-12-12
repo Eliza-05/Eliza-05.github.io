@@ -11,8 +11,10 @@ const { EC, PV, COVER, C } = sandbox;
 
 const PAL = { geoprioriza: ['#3a1650', '#ff8a3d', '#ffd166', '#e2557a'], notihouse: ['#0b3b3a', '#3fd6a0', '#c6f36b', '#18b6c9'], ecixpress: ['#12164a', '#4f7bff', '#5ee0ff', '#9b6bff'],
   securedeps: ['#3a0f1e', '#ff4d5a', '#ff9f43', '#ff6fb5'], logiflow: ['#062b3d', '#12c4e8', '#7cf2c9', '#3d6bff'], smarthome: ['#3a2508', '#f5c04a', '#ff7a59', '#ffe6a8'],
-  dinno: ['#3b0f2c', '#e5598f', '#ffb86b', '#9b6bff'], powershell: ['#1a1542', '#7b6cf6', '#5ee0ff', '#ff6fb5'] };
+  dinno: ['#10252B', '#F46935', '#FF8456', '#2B6F7C'], powershell: ['#1a1542', '#7b6cf6', '#5ee0ff', '#ff6fb5'] };
 const esc = C.esc;
+/* DiNNo keeps its own brand palette (petrol, orange, ivory) on its standalone page. */
+const DINNO_THEME = '<style>html:root,html:root[data-theme="dark"]{--bg:#0A222A;--bg2:#0E2F38;--ink:#FAF7F1;--mut:#A9BDC0;--card:#103B46;--line:rgba(169,189,192,.17);--acc:#FF8456;--surface:#103B46;--glass:rgba(16,59,70,.72);--border:rgba(169,189,192,.2);--glow:#F46935;--iri:linear-gradient(108deg,#12505A,#F46935,#F7A43B,#1C6A6E)}html:root[data-theme="light"]{--bg:#FAF7F1;--bg2:#F2EFE8;--ink:#10252B;--mut:#56656A;--card:#fff;--line:rgba(16,59,70,.13);--acc:#B83F14;--surface:#F2EFE8;--glass:rgba(255,255,255,.78);--border:rgba(16,59,70,.16);--glow:#F46935;--iri:linear-gradient(108deg,#103B46,#F46935,#F7A43B)}</style>';
 const cases = EC.projects.filter(p => p.challenge).sort((a, b) => a.order - b.order);
 
 function page(p, i) {
@@ -24,6 +26,7 @@ function page(p, i) {
   const aw = EC.awards.find(a => a.project === p.id);
   const tiles = [[p.year, p.team], aw ? [aw.title.split(' · ')[0], aw.title.split(' · ')[1] || aw.org] : null, [String(p.stack.length), 'technologies · ' + p.stack.slice(0, 3).join(', ')]].filter(Boolean);
   const specs = `<div class="specs">${tiles.map(t => `<div class="spec"><b>${esc(t[0])}</b><span>${esc(t[1])}</span></div>`).join('')}</div>${(p.features || []).length ? `<div class="hl"><h2>Highlights</h2><ul>${p.features.map(f => `<li>${esc(f)}</li>`).join('')}</ul></div>` : ''}`;
+  if (p.id === 'dinno') body = body.replace('<p class="cs-links">', '<p class="cs-links"><a href="../../#/case/dinno">Interactive case study</a> · ');
   body = body.replace(/(<div class="cs-metric">[\s\S]*?<\/div>)/, `$1${specs}`);
   const title = `${p.name} · Elizabeth Correa Suárez`, url = `${SITE}work/${p.id}/`;
   return `<!doctype html>
@@ -53,7 +56,7 @@ a.cs-back{text-decoration:none}
 .next span{font-size:13px;color:var(--mut)}.next b{font-size:22px;letter-spacing:-.03em}
 footer{max-width:1100px;margin:0 auto;padding:0 20px 40px;font-size:13px;color:var(--mut)}footer a{color:inherit;font-weight:600}
 </style>
-<link rel="stylesheet" href="../../obsidian.css">
+<link rel="stylesheet" href="../../obsidian.css">${p.id === 'dinno' ? DINNO_THEME : ''}
 <script src="../../theme.js"></script>
 </head>
 <body class="standalone-case">
