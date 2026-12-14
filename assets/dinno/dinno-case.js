@@ -67,7 +67,7 @@
     const chapters = [
       ['problem', L('Contexto', 'Context')], ['walk', L('Producto', 'Product')], ['demo', 'Demo'],
       ['architecture', L('Arquitectura', 'Architecture')], ['engineering', L('Ingeniería', 'Engineering')],
-      ['contribution', L('Contribución', 'Contribution')], ['outcome', L('Calidad', 'Quality')], ['docs', L('Documentación', 'Documents')]
+      ['contribution', L('Contribución', 'Contribution')], ['outcome', L('Calidad', 'Quality')], ['docs', L('Documentación', 'Documents')], ['team', L('Equipo', 'Team')]
     ];
     const toc = view.querySelector('.case-toc');
     if (toc) {
@@ -239,7 +239,7 @@
       return `<section class="dx-chapter" id="case-architecture" aria-labelledby="dx-h-arch">
  <div class="dx-kicker dx-reveal">04 · ${L('Arquitectura', 'Architecture')}</div>
  <h2 id="dx-h-arch" class="dx-reveal">${L('Arquitectura del sistema.', 'System architecture.')}</h2>
- <p class="dx-lead dx-reveal">${L('Diagramas reconstruidos a partir de la documentación original del proyecto. Selecciona un componente para conocer su responsabilidad y resaltar sus conexiones, o reproduce un flujo completo.', 'Diagrams rebuilt from the project’s original documentation. Select a component to see its responsibility and highlight its connections, or play a complete flow.')}</p>
+ <p class="dx-lead dx-reveal">${L('Selecciona un componente para conocer su responsabilidad y resaltar sus conexiones, o reproduce un flujo completo.', 'Select a component to see its responsibility and highlight its connections, or play a complete flow.')}</p>
  <div class="dx-arch dx-glass dx-wide dx-reveal">
   <div class="dx-arch-head"><div class="dx-tabs" role="tablist" aria-label="${L('Vistas de arquitectura', 'Architecture views')}">${DIAGRAMS.map((d, i) => `<button type="button" role="tab" id="dx-tab-${d.id}" aria-controls="dx-arch-svg" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}" data-diagram="${i}">${d.name}</button>`).join('')}</div>
    <div class="dx-arch-tools"></div></div>
@@ -265,7 +265,7 @@
         id: 'ctx', name: L('Contexto C4', 'C4 context'), vb: [0, 0, 1300, 540],
         intro: info(L('Diagrama de contexto', 'Context diagram'), L('Quién usa DiNNo y con qué servicios externos se comunica. Selecciona una persona, el sistema o un servicio para ver su papel.', 'Who uses DiNNo and which external services it talks to. Select a person, the system or a service to see its role.')),
         legend: [['person', L('Persona', 'Person')], ['focus', L('Sistema en foco', 'System in focus')], ['extsys', L('Sistema externo', 'External system')], ['line', L('Relación [protocolo]', 'Relationship [protocol]')]],
-        note: () => L('Nivel 1 del modelo C4, reconstruido a partir del diagrama original del proyecto.', 'C4 level 1, rebuilt from the project’s original diagram.'),
+        note: () => L('Nivel 1 del modelo C4: personas, sistema en foco y servicios externos.', 'C4 level 1: people, the system in focus and external services.'),
         nodes: [
           { id: 'diner', x: PX, y: ROWS[0], w: PW, h: PH, c: 'person', head: 1, center: 1, t: L('Comensal', 'Diner'), s: [L('[Persona]', '[Person]')], d: [L('Reserva una mesa por unos', 'Holds a table for a few'), L('minutos desde la app móvil', 'minutes from the mobile app')],
             i: info(L('Comensal', 'Diner'), L('Busca restaurantes con disponibilidad inmediata, crea una reserva temporal, la cancela si es necesario y presenta su código al llegar. Solo puede tener una reserva activa.', 'Searches for restaurants with immediate availability, creates a temporary hold, cancels it if needed and shows the code on arrival. Only one active booking at a time.')) },
@@ -317,7 +317,7 @@
         modes: [['ref', L('Arquitectura de referencia', 'Reference architecture')], ['dep', L('Despliegue actual', 'Current deployment')]],
         intro: info(L('Infraestructura en Azure', 'Azure infrastructure'), L('Arquitectura de referencia del proyecto, con escalado horizontal. Cambia a «Despliegue actual» para ver la configuración con la que opera hoy.', 'The project’s reference architecture, with horizontal scaling. Switch to “Current deployment” to see the configuration running today.')),
         legend: [['line', L('Comunicación', 'Communication')], ['both', L('Lectura y escritura', 'Read and write')], ['ext', L('Servicios externos', 'External services')]],
-        note: m => m === 'ref' ? L('Arquitectura de referencia para escalar horizontalmente, reconstruida a partir del diagrama original. El despliegue actual opera con una réplica.', 'Reference architecture for horizontal scaling, rebuilt from the original diagram. The current deployment runs a single replica.') : L('Despliegue actual: una réplica de 0,5 vCPU y 1 GiB, PostgreSQL B1ms sin standby y Redis Balanced B0. Es la infraestructura que respalda la demostración.', 'Current deployment: one 0.5 vCPU / 1 GiB replica, PostgreSQL B1ms without standby and Redis Balanced B0. This is the infrastructure behind the demo.'),
+        note: m => m === 'ref' ? L('Arquitectura de referencia para escalar horizontalmente. El despliegue actual opera con una réplica.', 'Reference architecture for horizontal scaling. The current deployment runs a single replica.') : L('Despliegue actual: una réplica de 0,5 vCPU y 1 GiB, PostgreSQL B1ms sin standby y Redis Balanced B0. Es la infraestructura que respalda la demostración.', 'Current deployment: one 0.5 vCPU / 1 GiB replica, PostgreSQL B1ms without standby and Redis Balanced B0. This is the infrastructure behind the demo.'),
         groups: [[210, 20, 940, 610, { ref: L('MICROSOFT AZURE · REGIÓN', 'MICROSOFT AZURE · REGION'), dep: 'MICROSOFT AZURE · rg-dinno' }, 'cloud'], [1172, 48, 212, 352, L('SERVICIOS EXTERNOS', 'EXTERNAL SERVICES'), 'ext']],
         nodes: [
           { id: 'app', x: 20, y: 80, w: 160, h: 126, c: 'client', center: 1, ic: 'phone', t: L('App móvil', 'Mobile app'), d: [L('Comensal', 'Diner'), 'Android / iOS', 'React Native'], i: info(L('App móvil', 'Mobile app'), L('Expo y React Native con TanStack Query. Consume la API por HTTPS y recibe eventos por WebSocket seguro.', 'Expo and React Native with TanStack Query. Calls the API over HTTPS and receives events over secure WebSocket.')) },
@@ -335,7 +335,7 @@
           { id: 'llm', x: 1190, y: 292, w: 176, h: 88, c: 'extsys', center: 1, ic: 'spark', t: L('Modelo de IA', 'AI model'), d: ['Claude API'], i: info('Claude API', L('Redacta el informe semanal a partir de métricas agregadas.', 'Writes the weekly report from aggregated metrics.')) }
         ],
         edges: [
-          { a: 'app', b: 'ca', p: H(143, 180, CA.x), l: ['HTTPS (REST)', '+ WebSocket'], lp: [295, 118] },
+          { a: 'app', b: 'ca', p: H(143, 180, CA.x), l: ['HTTPS (REST)', '+ WebSocket'], lp: [295, 114] },
           { a: 'web', b: 'swa', p: H(325, 180, 240), l: ['HTTPS'], lp: [210, 314] },
           { a: 'swa', b: 'ca', p: H(325, 370, CA.x), l: ['API'], lp: [390, 314] },
           ...SVC.map(([id, , , , both], k) => ({ a: 'ca', b: id, p: V(SVC_X[k], CA.y + CA.h, SVY), both: !!both })),
@@ -353,7 +353,7 @@
         id: 'erd', name: L('Modelo de datos', 'Data model'), vb: [0, 0, 1140, 975], erd: true,
         intro: info(L('Modelo entidad-relación', 'Entity-relationship model'), L('Diez entidades con sus claves y cardinalidades. Selecciona una tabla para ver sus relaciones y las restricciones que PostgreSQL hace cumplir.', 'Ten entities with their keys and cardinalities. Select a table to see its relationships and the constraints PostgreSQL enforces.')),
         legend: [['pk', L('Clave primaria', 'Primary key')], ['fk', L('Clave foránea', 'Foreign key')], ['rel', L('Relación y cardinalidad', 'Relationship and cardinality')]],
-        note: () => L('Reconstrucción del modelo entidad-relación original del proyecto.', 'Rebuilt from the project’s original entity-relationship model.'),
+        note: () => L('Diez entidades del modelo de datos con sus claves, relaciones y cardinalidades.', 'Ten data-model entities with their keys, relationships and cardinalities.'),
         nodes: [
           T('push_devices', 95, 30, [['pk', 'id (PK)'], ['fk', 'user_id (FK)'], ['', 'token (UQ)'], ['', 'platform']], info('push_devices', L('Tokens de notificación por dispositivo.', 'Notification tokens per device.'), ['UQ_push_devices_token', 'CHK_push_devices_platform (android, ios)'])),
           T('users', 435, 30, [['pk', 'id (PK)'], ['', 'email (UQ)'], ['', 'firebase_uid (UQ)'], ['', 'display_name'], ['', 'role'], ['fk', 'restaurant_id (FK)']], info('users', L('Una cuenta por persona, con un rol y, para el personal, el restaurante al que pertenece.', 'One account per person, with a role and, for staff, the restaurant they belong to.'), ['UQ_users_email', 'UQ_users_firebase_uid', 'CHK_users_role', 'CHK_users_email_normalized'])),
@@ -392,7 +392,7 @@
         id: 'backend', name: L('Módulos del backend', 'Backend modules'), vb: [0, 0, 1000, 580], expand: true,
         intro: info(L('Monolito modular', 'Modular monolith'), L('Las flechas continuas son dependencias, siempre en una sola dirección y sin ciclos; todos los módulos usan las guardas de identity-access. Las discontinuas son eventos publicados después del commit.', 'Solid arrows are dependencies, always one-way and acyclic; every module uses the identity-access guards. Dashed arrows are events published after commit.')),
         legend: [['line', L('Dependencia', 'Dependency')], ['ev', L('Evento de dominio', 'Domain event')]],
-        note: () => L('Vista del código del backend: seis módulos de dominio y el canal de eventos posteriores al commit.', 'View of the backend code: six domain modules and the after-commit event channel.'),
+        note: () => L('Seis módulos de dominio y el canal de eventos posteriores al commit.', 'Six domain modules and the after-commit event channel.'),
         nodes: [
           mod('insights', 20, 30, 'insights', L('informe semanal con IA', 'weekly AI report'), ['metrics · period · cache', 'narrative · reliability'], info('insights', L('Lee las métricas de reservas y check-ins, compara la semana con la anterior y valida la redacción del modelo antes de mostrarla.', 'Reads booking and check-in metrics, compares the week with the previous one and validates the model’s text before showing it.'))),
           mod('resv', 350, 30, 'reservations-checkin', L('reservas, check-in y facturación', 'bookings, check-in and billing'), ['reservations · expiry scheduler', 'check-ins · billing · reports'], info('reservations-checkin', L('El núcleo transaccional: asignación con SKIP LOCKED, cancelación condicional, expiración, check-in idempotente, facturación y reportes.', 'The transactional core: SKIP LOCKED assignment, conditional cancellation, expiry, idempotent check-in, billing and reports.'))),
@@ -422,7 +422,7 @@
         modes: [['book', L('Reservar', 'Book')], ['checkin', 'Check-in'], ['expire', L('Expiración', 'Expiry')]],
         intro: info(L('REST y WebSocket', 'REST and WebSocket'), L('Elige un escenario y reprodúcelo. Ningún evento sale antes del COMMIT y cada cliente recibe solo los mensajes de sus salas.', 'Pick a scenario and play it. No event leaves before COMMIT and each client only receives messages for its rooms.')),
         legend: [['line', 'REST / SQL'], ['ev', L('Evento', 'Event')]],
-        note: () => L('Secuencias tomadas de la implementación del backend.', 'Sequences taken from the backend implementation.'),
+        note: () => L('Mensajes entre clientes, API, base de datos y gateway en cada escenario.', 'Messages between clients, API, database and gateway in each scenario.'),
         seqs: {
           book: [['app', 'api', 'POST /v1/reservations', L('Token de Firebase, tamaño del grupo y restaurante. Límite de solicitudes por usuario.', 'Firebase token, party size and restaurant. Per-user rate limit.')],
             ['api', 'pg', 'BEGIN · FOR UPDATE SKIP LOCKED', L('Ordena las mesas candidatas y bloquea una a la vez, sin esperar.', 'Ranks candidate tables and locks one at a time, without waiting.')],
@@ -459,7 +459,7 @@
         id: 'cicd', name: 'CI/CD', vb: [0, 0, 1070, 620],
         intro: info(L('Integración y despliegue continuo', 'Continuous integration and delivery'), L('El backend y la web tienen pipelines propios que se autentican en Azure con OIDC, sin credenciales guardadas en GitHub.', 'The backend and web have their own pipelines that authenticate to Azure with OIDC, without credentials stored in GitHub.')),
         legend: [['line', L('Etapa', 'Stage')], ['ev', L('Verificación paralela', 'Parallel check')]],
-        note: () => L('Flujos definidos en los workflows de GitHub Actions de cada repositorio. Las pruebas de la app móvil se ejecutan con Jest.', 'Flows defined in each repository’s GitHub Actions workflows. Mobile app tests run with Jest.'),
+        note: () => L('Pipelines de GitHub Actions del backend y la web. Las pruebas de la app móvil se ejecutan con Jest.', 'GitHub Actions pipelines for the backend and web. Mobile app tests run with Jest.'),
         groups: [[10, 20, 1050, 250, 'BACKEND · ci-cd.yml'], [10, 300, 1050, 160, 'WEB · web-ci-cd.yml'], [10, 490, 1050, 112, L('MÓVIL', 'MOBILE')]],
         nodes: [
           st('b-pr', xs[0], 55, 'PR', 'develop', 'pull request', info(L('Pull request a develop', 'Pull request to develop'), L('Todo cambio entra por pull request con revisión.', 'Every change goes through a reviewed pull request.'))),
@@ -467,7 +467,7 @@
           st('b-push', xs[2], 55, 'MERGE', 'push develop', '', info(L('Integración', 'Merge'), L('Una integración más reciente cancela un despliegue anterior en curso.', 'A newer merge cancels an older deployment in progress.'))),
           st('b-oidc', xs[3], 55, 'AUTH', 'OIDC', 'Azure', info('OIDC', L('La credencial federada solo confía en la rama develop de este repositorio.', 'The federated credential only trusts this repository’s develop branch.'))),
           st('b-img', xs[4], 55, 'BUILD', 'docker build', 'tag = SHA', info('Docker', L('La imagen se etiqueta con el SHA corto del commit.', 'The image is tagged with the commit’s short SHA.'))),
-          st('b-acr', xs[5], 55, 'REGISTRY', 'ACR push', 'Container Registry', info('Azure Container Registry', L('Almacena las imágenes versionadas del backend.', 'Stores the versioned backend images.'))),
+          st('b-acr', xs[5], 55, 'REGISTRY', 'ACR push', 'Azure', info('Azure Container Registry', L('Almacena las imágenes versionadas del backend.', 'Stores the versioned backend images.'))),
           st('b-ca', xs[6], 55, 'DEPLOY', 'Container Apps', L('nueva imagen', 'new image'), info('Container Apps', L('Solo cambian la imagen y la versión; secretos y escala se mantienen en Azure.', 'Only the image and version change; secrets and scale stay in Azure.'))),
           st('b-health', xs[7], 55, 'VERIFY', '/v1/health', '= commit', info(L('Verificación', 'Verification'), L('El pipeline espera hasta que /v1/health responde con el commit desplegado.', 'The pipeline waits until /v1/health answers with the deployed commit.')), 'core'),
           st('b-render', xs[2], 175, L('ESPEJO', 'MIRROR'), 'Render', L('verifica commit', 'checks commit'), info('Render', L('Un job paralelo comprueba que el entorno espejo sirva el mismo commit.', 'A parallel job checks that the mirror environment serves the same commit.')), 'ext'),
@@ -652,7 +652,7 @@
       ['receipt', L('Funcionalidades administrativas y facturación', 'Administration and billing'), L('Construí la aprobación, suspensión y reactivación de restaurantes, el cobro por comensal con tarifa congelada en cada check-in y los reportes de la plataforma.', 'I built restaurant approval, suspension and reactivation, per-diner billing with the fee frozen on each check-in, and the platform reports.'), [L('Facturación', 'Billing'), L('Reportes', 'Reports')]],
       ['git', L('Calidad, documentación e integración continua', 'Quality, documentation and continuous integration'), L('Configuré el primer pipeline de CI y la verificación del commit desplegado, escribí las pruebas con PostgreSQL real del núcleo de reservas y la documentación técnica del backend.', 'I set up the first CI pipeline and the deployed-commit check, wrote the real-PostgreSQL tests for the booking core and the backend technical documentation.'), ['GitHub Actions', 'Vitest']]
     ];
-    const TEAM = [['Santiago Carmona', L('Negocio y validación', 'Business and validation')], ['Juan Sebastián Ortega', L('Frontend y experiencia de usuario', 'Frontend and user experience')], ['Elizabeth Correa', L('Arquitectura y backend', 'Architecture and backend'), 1], ['Jacobo Díaz', L('Infraestructura y calidad', 'Infrastructure and quality')], ['Sergio Idárraga', L('Producto y estrategia', 'Product and strategy')]];
+    const TEAM = ['Elizabeth Correa', 'Santiago Carmona', 'Juan Sebastián Ortega', 'Jacobo Díaz', 'Sergio Idárraga'];
     function contributionHTML() {
       return `<section class="dx-chapter" id="case-contribution" aria-labelledby="dx-h-contrib">
  <div class="dx-kicker dx-reveal">06 · ${L('Contribución', 'Contribution')}</div>
@@ -662,9 +662,8 @@
   <div class="dx-role dx-glass dx-reveal"><small>${L('Rol', 'Role')}</small><b>${L('Arquitectura y backend', 'Architecture and backend')}</b><span>NestJS · PostgreSQL · Socket.IO · Azure</span></div>
  </div>
  <ol class="dx-areas">${AREAS.map(([ic, t, d, tags], i) => `<li class="dx-area dx-reveal${i === 0 ? ' is-lead' : ''}"><div class="dx-area-ic">${svgIcon(ic)}</div><span class="dx-area-n">${String(i + 1).padStart(2, '0')}</span><h3>${t}</h3><p>${d}</p><div class="dx-tags">${tags.map(x => `<span>${x}</span>`).join('')}</div></li>`).join('')}</ol>
- <div class="dx-team dx-reveal">
-  <div><h3>${L('Un equipo interdisciplinario', 'An interdisciplinary team')}</h3><p>${L('DiNNo fue desarrollado por cinco integrantes que combinaron negocio, producto, experiencia de usuario, infraestructura e ingeniería de software. Trabajamos por sprints, con contratos de API compartidos y revisión de código en cada integración.', 'DiNNo was built by five people combining business, product, user experience, infrastructure and software engineering. We worked in sprints, with shared API contracts and code review on every merge.')}</p></div>
-  <ul>${TEAM.map(([n, r, me]) => `<li${me ? ' class="is-me"' : ''}><b>${n}</b><span>${r}</span></li>`).join('')}</ul>
+ <div class="dx-collab dx-reveal">
+  <h3>${L('Un equipo interdisciplinario', 'An interdisciplinary team')}</h3><p>${L('DiNNo fue desarrollado por cinco integrantes que combinaron negocio, producto, experiencia de usuario, infraestructura e ingeniería de software. Trabajamos por sprints, con contratos de API compartidos y revisión de código en cada integración.', 'DiNNo was built by five people combining business, product, user experience, infrastructure and software engineering. We worked in sprints, with shared API contracts and code review on every merge.')}</p>
  </div>
 </section>`;
     }
@@ -717,7 +716,6 @@
     <li>${L('Modelo de ingresos por comensal que realiza check-in.', 'Revenue model based on diners who check in.')}</li></ul></div>
   </div>
  </div>
- <p class="dx-source">${L('Cifras de pruebas y cobertura según los README de cada repositorio, noviembre de 2026.', 'Test and coverage figures from each repository’s README, November 2026.')}</p>
 </section>`;
     }
 
@@ -744,8 +742,16 @@
         }).join('')}</div></div>`;
       }).join('')}</div>
  ${any ? '' : `<p class="dx-lib-note dx-reveal">${L('Los documentos completos están disponibles para procesos de selección y revisiones técnicas. Puedes solicitarlos a través del formulario de contacto.', 'The full documents are available for hiring processes and technical reviews. You can request them through the contact section.')} <a class="dx-btn" href="#contact" data-dx-contact>${L('Ir a contacto', 'Go to contact')}</a></p>`}
- <div class="dx-links">${['backend', 'frontend', 'mobile'].map(r => `<a class="dx-btn" href="${GH}${r}" target="_blank" rel="noopener noreferrer">${svgIcon('external')}DiNNo-team/${r}</a>`).join('')}<button type="button" class="dx-btn" data-back>‹ ${L('Volver a proyectos', 'Back to projects')}</button></div>
  <dialog class="dx-viewer" aria-labelledby="dx-viewer-t"><div class="dx-viewer-bar"><b id="dx-viewer-t"></b><a class="dx-btn" target="_blank" rel="noopener noreferrer">${svgIcon('external')}${L('Abrir en una pestaña', 'Open in a new tab')}</a><button type="button" class="dx-icon" data-viewer-close aria-label="${L('Cerrar', 'Close')}">${svgIcon('close')}</button></div><iframe title="" loading="lazy"></iframe></dialog>
+</section>`;
+    }
+
+    function teamHTML() {
+      return `<section class="dx-chapter dx-teamsec" id="case-team" aria-labelledby="dx-h-team">
+ <div class="dx-kicker dx-reveal">09 · ${L('Equipo', 'Team')}</div>
+ <h2 id="dx-h-team" class="dx-reveal">${L('Equipo.', 'Team.')}</h2>
+ <ul class="dx-names dx-reveal">${TEAM.map(n => `<li>${n}</li>`).join('')}</ul>
+ <div class="dx-links dx-reveal">${['backend', 'frontend', 'mobile'].map(r => `<a class="dx-btn" href="${GH}${r}" target="_blank" rel="noopener noreferrer">${svgIcon('external')}DiNNo-team/${r}</a>`).join('')}<button type="button" class="dx-btn" data-back>‹ ${L('Volver a proyectos', 'Back to projects')}</button></div>
 </section>`;
     }
 
@@ -754,7 +760,7 @@
     /* ======================================================= */
     const root = document.createElement('div');
     root.className = 'dx';
-    root.innerHTML = problemHTML() + walkHTML() + demoHTML() + archHTML() + challengesHTML() + contributionHTML() + outcomeHTML() + docsHTML();
+    root.innerHTML = problemHTML() + walkHTML() + demoHTML() + archHTML() + challengesHTML() + contributionHTML() + outcomeHTML() + docsHTML() + teamHTML();
     (toc || view.lastElementChild).after(root);
 
     let walkScroll = null;
@@ -889,8 +895,8 @@
         if (ls.length) {
           let lx, ly, an = 'middle';
           if (e.lp) { [lx, ly] = e.lp; an = e.lp[2] || 'middle'; }
-          else { lx = (e.p[0][0] + e.p[n - 1][0]) / 2; ly = e.p[0][1] - 10 - (ls.length - 1) * 14; }
-          ls.forEach((x, j) => { h += `<text class="lb" x="${lx}" y="${ly + j * 14}" text-anchor="${an}">${esc(x)}</text>`; });
+          else { lx = (e.p[0][0] + e.p[n - 1][0]) / 2; ly = e.p[0][1] - 10 - (ls.length - 1) * 16; }
+          ls.forEach((x, j) => { h += `<text class="lb" x="${lx}" y="${ly + j * 16}" text-anchor="${an}">${esc(x)}</text>`; });
         }
         if (e.pr) h += `<text class="lb pr" x="${(e.p[0][0] + e.p[n - 1][0]) / 2}" y="${e.p[0][1] + 20}" text-anchor="middle">${esc(e.pr)}</text>`;
         if (e.ca) h += cardPos(e.p[0], e.p[1], e.ca);
