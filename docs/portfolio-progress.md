@@ -5,7 +5,7 @@ Internal tracking for the interactive case studies on branch `design/obsidian-vi
 
 ## Conventions
 
-- Each case lives in `assets/<project>/` (`<project>-case.js`, `<project>-case.css`, media) and is lazy-loaded by `index.html` when `#/case/<id>` opens.
+- DiNNo keeps its own engine in `assets/dinno/`. Every later case is built on the shared kit in `assets/case-kit/` (`case-kit.js`, `case-kit.css`, prefix `ck-`): the project folder `assets/<project>/` holds `<project>-case.js` (content, registered in `window.CaseSpecs`), `<project>.css` (palette and project-specific components), `documents.js` and media. `index.html` lists kit cases in `KIT` and lazy-loads them when `#/case/<id>` opens.
 - Each case keeps the shared Aurora Glass structure (dark default, light mode, ES default, EN) and adds its own palette through a class on `<html>` that is removed when the case closes.
 - Diagrams are rebuilt in SVG from the original project diagrams, with orthogonal connectors routed through explicit waypoints. A geometry check (no edge through a node, no overlapping labels, no text outside its box) runs before each delivery.
 - Public copy states verified figures directly. Evidence stays in this file and in the project sources, not in the interface.
@@ -19,7 +19,7 @@ Internal tracking for the interactive case studies on branch `design/obsidian-vi
 | Project | Source folder | In portfolio | Status |
 |---|---|---|---|
 | DiNNo | DiNNo | yes | completed |
-| PowerShell Insight AI | PowerShellInsigthsAI | yes | pending |
+| PowerShell Insight AI | PowerShellInsigthsAI | yes | completed |
 | NotiHouse-Pal | NotiHouse-Pal | yes | pending |
 | GeoPrioriza | GeoPrioriza | yes | pending |
 | ECIxpress v2 | ECIXPRESS | yes | pending |
@@ -37,3 +37,14 @@ Internal tracking for the interactive case studies on branch `design/obsidian-vi
 - Validations: diagram geometry check in ES/EN and both themes; desktop 1440, tablet 768 and mobile 390; no horizontal overflow; reduced motion; keyboard navigation of tabs, diagram nodes and challenges; videos pause off-screen.
 - Verified figures: 3,554 automated tests (1,664 API unit, 757 API e2e, 147 API against PostgreSQL, 823 web, 163 mobile); 93.17% line coverage in API unit tests; 47 functional and 21 non-functional requirements; 23 use cases (CU-01 to CU-24, CU-09 removed); 10 entities. Sources: repository READMEs and the requirements and use-case documents (November 2026).
 - Pending: owner approval of which documents can be published and their links (the originals contain team members' full names).
+
+## PowerShell Insight AI
+
+- Status: completed.
+- Sources: final report (18 pages), final presentation (17 slides) with its embedded demo video, the app's design tokens and favicon, and the `powershell-insight-ai` repository (develop): documentation, experiment records and commit history.
+- Implemented: shared case kit; STAR context with the illustrative obfuscated example and the three modes; 9-step walkthrough with real clips and hotspots; full demo with chapters; two diagrams (container view and A/B/C flow) with selection, flows, zoom and full screen; experimental method (hypotheses, controls, campaigns, infrastructure path, model exploration); results (H1 table, proposed versus published labels, H2 claim review, CPU performance, software validation, conclusions, scope and future work); engineering decisions from the report's difficulties table; contribution by areas; documentation library; team section; palette from the deck and the app (deep green, teal, mint, sage; mode colours A teal, B indigo, C violet).
+- Validations: diagram geometry check in ES and EN-light; interaction test (node selection, flows, zoom, full screen and Escape, keyboard tabs, decisions, walkthrough, hotspots, demo chapters, chapter navigation); no horizontal overflow at 390 and 768; accessible names, alt text and unique ids; visual review on desktop 1440 (dark and light) and mobile 390.
+- Verified figures (report, November 2026): 16 held-out cases (14 determined, 2 indeterminate), 17 positive labels, 13 blocks; final campaign 48 records (16 A, 32 LLM), 0 timeouts, 4 invalid C responses; H1 micro-F1 0.00 in A, B and C, C − B = 0.00 (p = 1.00); 13 labels proposed by B and 6 by C, all discarded by the verifier; H2 200 claims (B 75: 9 individual, 47 contextual, 10 insufficient, 9 contradictory; C 125: 8, 99, 14, 4), main contrast −0.033 per unit (p = 0.50, Holm 1.00), single reviewer; median call 41.2 s, maximum 95.3 s, about 25 minutes in total; tests 779 backend, 141 frontend, 11 integration, 117 browser scenarios.
+- Contribution (from commit history): 1A recovery engine, 1B detection engine, initial project structure, dataset selection, pilot v1 and v2 review, LLM control-layer refactor with Qwen3-Coder regression tests, Linux resource accounting, Ollama store binding, final local integration and publishable evidence, frontend tests. The verifier profile, CTX-01, the final campaign, the H1/H2 evaluation and the interface styling belong to other team members.
+- Team (from the report): Elizabeth Correa, Jacobo Díaz, Karol Estupiñán, María Isabel García.
+- Pending: owner approval to publish the report and the presentation (both list the team's full names).
