@@ -21,7 +21,7 @@ Internal tracking for the interactive case studies on branch `design/obsidian-vi
 | DiNNo | DiNNo | yes | completed |
 | PowerShell Insight AI | PowerShellInsigthsAI | yes | completed |
 | NotiHouse-Pal | NotiHouse-Pal | yes | completed |
-| GeoPrioriza | GeoPrioriza | yes | pending |
+| GeoPrioriza | GeoPrioriza | yes | completed |
 | ECIxpress v2 | ECIXPRESS | yes | pending |
 | SecureDeps | SecureDeps | yes | pending |
 | LogiFlow | Logiflow | yes | pending |
@@ -61,3 +61,15 @@ Internal tracking for the interactive case studies on branch `design/obsidian-vi
 - Contribution (from commit history and the repository guides): backend structure, schema and migrations, the property, obligation, rental, contract, dashboard, alert and attention modules, authentication and service token, CORS hardening, n8n workflows 01–06 and 05b, document and audio ingestion, HITL proposals and application, deterministic anchoring, kill switch, QA environment and reports, and frontend fixes. The frontend scaffold, landing and login, visual identity and most screens, the assistant text input and its deterministic resolution, and the explicit CORS origin list belong to other team members.
 - Team (from the presentations): David Salamanca, Diego Rozo, Elizabeth Correa, Nicolás Duarte.
 - Pending: owner approval to publish the PDD/SDD and the two presentations.
+
+## GeoPrioriza
+
+- Status: completed.
+- Sources: 5-minute pitch (7 slides), the demo recording of the deployed app (44 s, no audio), the `geoprioriza-demo` repository (README and the eight documents in `docs/`: product brief, prioritization rules, architecture, data contract, design system, map interaction, guardrails, roadmap) and the institutional news article about the award.
+- Implemented: STAR context with the six-segment corridor figure, the four data modules and the six hazards; 8-step walkthrough from real clips (overview, segment exploration, decision desk, strategy comparison, 3D lab scenes for runoff, slope and scour, committee report), slowed to 0.6×–0.8× for reading; full demo with chapters; method section with the priority matrix and an interactive budget allocator that reproduces the engine's strict and complementary strategies with the exact case costs; two diagrams (the team's four-module model and the software analysis engine) with selection, flows, zoom and full screen; results with the award, test count, the exact investment plan table, scope and future work; engineering decisions; contribution by areas; documentation library; team section; palette from the app's design tokens (navy, teal, lime, cyan) with the six priority colours unchanged.
+- Media: the recording shows the deployment URL in the browser status bar for about one second three times; those moments are blurred in the full demo and left out of the walkthrough clips, because the owner has not yet approved linking the demo. No frames show the reference network map.
+- Validations: diagram geometry check in ES and EN-light; interaction test (node selection, flows, zoom, full screen and Escape, keyboard tabs, decisions, walkthrough, hotspots, demo chapters, accessibility); allocator test at COP 150 M (T01 and T02 selected, 40.6% coverage, as in the app) and COP 163,866,820 (T01–T03, 58.2%), complementary strategy and keyboard; no horizontal overflow at 390 and 768; visual review on desktop 1440 (dark and light) and mobile 390. NotiHouse and PowerShell diagrams re-checked.
+- Verified figures: third place among 28 teams at Solucionatón 10X (Connect Bogotá, institutional news, October 2026); 248 automated tests passing in 20 files (run locally on the repository, December 2026); academic case: 6 segments, 2,930 m, five works costing COP 281,597,380, COP 150 M budget, T01 and T02 proposed for COP 114,279,100, balance COP 35,720,900, COP 13,866,820 more needed for T03 (prioritization rules document, fixed by tests). The 3,285 km pipeline figure comes from the pitch's challenge statement.
+- Contribution (from commit history and the repository): the whole software prototype (single author): analysis engine, corridor and inspector, decision desk, 3D lab, data import and template, reports, tests. The challenge framing, the two-signal matrix, unit costs and business case were team work.
+- Team (from the pitch and the news article): Elizabeth Correa, Juliana Gómez, Manuela Maldonado, Mariana Anzola.
+- Pending: owner approval to publish the pitch, and to link the repository and the deployed demo (the reference network map is a third-party image whose public use has not been confirmed).
