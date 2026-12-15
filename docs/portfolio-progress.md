@@ -20,7 +20,7 @@ Internal tracking for the interactive case studies on branch `design/obsidian-vi
 |---|---|---|---|
 | DiNNo | DiNNo | yes | completed |
 | PowerShell Insight AI | PowerShellInsigthsAI | yes | completed |
-| NotiHouse-Pal | NotiHouse-Pal | yes | pending |
+| NotiHouse-Pal | NotiHouse-Pal | yes | completed |
 | GeoPrioriza | GeoPrioriza | yes | pending |
 | ECIxpress v2 | ECIXPRESS | yes | pending |
 | SecureDeps | SecureDeps | yes | pending |
@@ -48,3 +48,16 @@ Internal tracking for the interactive case studies on branch `design/obsidian-vi
 - Contribution (from commit history): 1A recovery engine, 1B detection engine, initial project structure, dataset selection, pilot v1 and v2 review, LLM control-layer refactor with Qwen3-Coder regression tests, Linux resource accounting, Ollama store binding, final local integration and publishable evidence, frontend tests. The verifier profile, CTX-01, the final campaign, the H1/H2 evaluation and the interface styling belong to other team members.
 - Team (from the report): Elizabeth Correa, Jacobo Díaz, Karol Estupiñán, María Isabel García.
 - Pending: owner approval to publish the report and the presentation (both list the team's full names).
+
+## NotiHouse-Pal
+
+- Status: completed.
+- Sources: Milestone 2 PDD and SDD v1 (39 pages), final presentation (16 slides) and Synexis & Tech Innovate Summit 2026 deck (10 slides), feature videos, live-demo backup recordings and the summit feature tour; the `notihouse-pal` repository (develop): READMEs, QA closing reports, stage 7 report, presentation design system and commit history.
+- Implemented: STAR context with the AS-IS and TO-BE flow and the AI / rules / person roles; 9-step walkthrough with real clips (overview, household management, text and voice requests, ambiguous and incomplete requests, bill by email, embedded instructions, traceability) and hotspots; feature tour with chapters (no narration, mailbox address already blurred in the source); two diagrams (container view and HITL cycle in three lanes) with selection, flows, zoom and full screen; agent governance (A0–A4 autonomy, kill switch, business rules); results (mutation testing, pass^3, real Gemini calls, rule coverage, automated suites, PDD KPIs as target versus measurement, lab timings), the financial model marked as a projection, scope and future work; engineering decisions; contribution by areas; documentation library; team section; palette from the app's design system (crimson, maroon, amber, cream and dark wine).
+- Media: the Gmail inbox recording was not used because it shows a personal address; the bill-by-email clip starts at the PDF view. Some walkthrough clips are sped up (1.5× to 1.75×), which the section states.
+- Validations: diagram geometry check in ES and EN-light; interaction test (node selection, flows, zoom, full screen and Escape, keyboard tabs, decisions, walkthrough, hotspots, demo chapters, chapter navigation, accessibility); no horizontal overflow at 390 and 768; visual review on desktop 1440 (dark and light), mobile 390 and reduced motion; DiNNo and PowerShell diagrams re-checked.
+- Local preview: the local server now supports HTTP range requests, so demo chapters can seek as they do on GitHub Pages.
+- Verified figures: 645/645 backend e2e, 214/214 frontend and 37/37 A-7 scenario (final presentation and UX/QA closing report, November 2026); 186/186 PostgreSQL 18 concurrency, 82/82 Gmail stack (simulated), 101/101 voice stack, 54/54 agent evaluation with 16 fabrications before and 0 after, pass^3 6/6, 4 real Gemini calls (4,473 tokens), R1–R17 17/17 and E1–E15 15/15, lab timings 56 s, 30 s, 27 s and 16 s (stage 7 report). KPI targets V1 50%, Q1 95%, O2 90% from the PDD. NPV scenarios −40.12 M, +73.46 M and +396.28 M COP and the 12-week, 30-user pilot are projections from the final presentation.
+- Contribution (from commit history and the repository guides): backend structure, schema and migrations, the property, obligation, rental, contract, dashboard, alert and attention modules, authentication and service token, CORS hardening, n8n workflows 01–06 and 05b, document and audio ingestion, HITL proposals and application, deterministic anchoring, kill switch, QA environment and reports, and frontend fixes. The frontend scaffold, landing and login, visual identity and most screens, the assistant text input and its deterministic resolution, and the explicit CORS origin list belong to other team members.
+- Team (from the presentations): David Salamanca, Diego Rozo, Elizabeth Correa, Nicolás Duarte.
+- Pending: owner approval to publish the PDD/SDD and the two presentations.

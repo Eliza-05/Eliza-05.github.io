@@ -1,7 +1,7 @@
 /* Project graphic languages. Abstract SVG, no screenshots, no maps.
    PV.svg(id, {dark}) returns an SVG string 400x300; PV.accent[id] is the project colour. */
 (function () {
-  const A = { geoprioriza: '#e0893a', notihouse: '#3fb68b', ecixpress: '#4f7bff', securedeps: '#e5484d', logiflow: '#12a5c4', smarthome: '#c79a2c', dinno: '#F46935', powershell: '#2F8F80', urbanstyle: '#c2569b' };
+  const A = { geoprioriza: '#e0893a', notihouse: '#C4223B', ecixpress: '#4f7bff', securedeps: '#e5484d', logiflow: '#12a5c4', smarthome: '#c79a2c', dinno: '#F46935', powershell: '#2F8F80', urbanstyle: '#c2569b' };
   function rng(seed) { let s = seed; return () => (s = (s * 16807) % 2147483647) / 2147483647; }
   const f = n => +n.toFixed(1);
   const gen = {
