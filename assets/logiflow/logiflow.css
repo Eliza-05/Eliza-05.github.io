@@ -1,0 +1,123 @@
+/* LogiFlow case study. Identity taken from the app's design tokens (web-admin styles):
+   deep navy #080C14 / #0D1420, cyan #00E5FF, orange #FF6B35, purple #A78BFA, green #22C55E,
+   Space Mono for labels and code. Light theme keeps the same hues with darker accents for contrast. */
+html.ck-on.ck-lf{--bg:#F2F6F9;--bg2:#E8EEF3;--ink:#0A1628;--mut:#3E5068;--card:#FFFFFF;--surface:#FFFFFF;--line:rgba(10,22,40,.12);--border:rgba(10,22,40,.12);--acc:#007C91;
+ --ambient-1:rgba(0,229,255,.16);--ambient-2:rgba(255,107,53,.1);--ambient-3:rgba(167,139,250,.1);--ambient-4:rgba(34,197,94,.05);--glass:rgba(255,255,255,.74);--iri:linear-gradient(108deg,#00A6C2,#3B82F6,#FF6B35);
+ --dn:#007C91;--dn-fill:#0097B2;--on-dn:#FFFFFF;--hl:#C2410C;--hl-soft:#FFC9B3;--pt:#0D3B4F;--pt-deep:#0A1628;--deep:#0A1628;--deep-ink:#080C14;--on-deep:#E8EDF5;
+ --ext-fill:#EAF0F5;--ext-line:#D4DEE7;--canvas:#FFFFFF;--ck-canvas:#FFFFFF;--ck-soft:rgba(0,151,178,.1);
+ --grad-pt:linear-gradient(150deg,#0D1420 0%,#050810 100%);--grad-or:linear-gradient(90deg,#00A6C2 0%,#FF6B35 100%);
+ --ma:#007C91;--mb:#C2410C;--mc:#6D4FD8;--warn:#B45309;--bad:#C2253A;--good:#15803D;--lf-or:#C2410C}
+html.ck-on.ck-lf[data-theme=dark]{--bg:#080C14;--bg2:#0D1420;--ink:#E8EDF5;--mut:#9AA9BF;--card:#0D1420;--surface:#0D1420;--line:rgba(232,237,245,.12);--border:rgba(232,237,245,.12);--acc:#00E5FF;
+ --ambient-1:rgba(0,229,255,.14);--ambient-2:rgba(255,107,53,.1);--ambient-3:rgba(167,139,250,.09);--ambient-4:rgba(34,197,94,.05);--glass:rgba(13,20,32,.7);--iri:linear-gradient(108deg,#00E5FF,#60A5FA,#FF8A5C);
+ --dn:#00E5FF;--dn-fill:#00B8D4;--on-dn:#04121A;--hl:#FF8A5C;--hl-soft:#FF6B35;--pt:#7DD3FC;--pt-deep:#111827;--deep:#111827;--deep-ink:#050810;--on-deep:#E8EDF5;
+ --ext-fill:#111827;--ext-line:#243352;--canvas:#0B111C;--ck-canvas:#0B111C;--ck-soft:rgba(0,229,255,.1);
+ --grad-pt:linear-gradient(150deg,#111827 0%,#050810 100%);--grad-or:linear-gradient(90deg,#00E5FF 0%,#FF6B35 100%);
+ --ma:#00E5FF;--mb:#FF8A5C;--mc:#A78BFA;--warn:#F2B661;--bad:#FF8A9A;--good:#4ADE80;--lf-or:#FF8A5C}
+.ck-lf{--ck-ar:16/9}
+html.ck-lf #case .cs-vis.ck-hero{--hero-pos:50% 0%}
+/* The console capture already shows the LOGIFLOW wordmark. */
+html.ck-lf #case .ck-hero-mark{display:none}
+.ck-lf code,.ck-lf pre,.lf-hops,.lf-kick,.lf-ev-list small{font-family:"Space Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+
+/* Critical path */
+.lf-hops{margin:0;align-self:center;padding:20px 22px;border-radius:22px;background:var(--grad-pt);color:#E8EDF5;border:1px solid #1A2540;box-shadow:0 30px 60px -40px rgba(5,8,16,.9)}
+.lf-hops figcaption{display:flex;align-items:center;gap:8px;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:#7FDBEA;margin-bottom:14px}
+.lf-dot{width:8px;height:8px;border-radius:50%;background:#22C55E;box-shadow:0 0 0 4px rgba(34,197,94,.18)}
+.lf-hops ol{margin:0;padding:0;list-style:none;display:grid;gap:6px;position:relative}
+.lf-hops li{display:flex;align-items:center;gap:12px;font-size:14px;padding:7px 10px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid #1A2540}
+.lf-hops li span{font-size:11px;color:#64748B}
+.lf-hops li.lf-hop-ev{border-color:rgba(255,107,53,.5);color:#FFB394}
+.lf-hops li.lf-hop-rt{border-color:rgba(0,229,255,.55);color:#7FEFFF}
+.lf-hops li.lf-hop-app{border-color:rgba(34,197,94,.45);color:#86EFAC}
+.lf-hops p{margin:14px 0 0;font-size:12.5px;color:#9AA9BF;letter-spacing:.04em}
+
+/* Real-time events */
+.lf-rt{margin-top:34px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr);gap:clamp(16px,3vw,32px);padding:clamp(18px,2.6vw,28px);border-radius:24px;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 72%,transparent)}
+.lf-ev-list{display:grid;gap:6px;align-content:start}
+.lf-ev-list button{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:14px;cursor:pointer;text-align:left}
+.lf-ev-list button:hover{border-color:color-mix(in srgb,var(--dn) 45%,transparent)}
+.lf-ev-list button[aria-pressed=true]{border-color:var(--dn);background:color-mix(in srgb,var(--dn-fill) 9%,var(--card))}
+.lf-ev-list button:focus-visible,.lf-load-pick button:focus-visible{outline:2px solid var(--dn);outline-offset:2px}
+.lf-ev-list code{font-weight:700;color:var(--dn)}
+.lf-ev-list small{font-size:11px;color:var(--mut);white-space:nowrap}
+.lf-ev-panel{padding:20px 22px;border-radius:18px;background:color-mix(in srgb,var(--dn-fill) 8%,transparent);border-left:4px solid var(--dn-fill);min-height:230px}
+.lf-kick{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);font-weight:700}
+.lf-ev-panel h3{margin:8px 0;font-size:20px}
+.lf-ev-panel h3 code{color:var(--dn)}
+.lf-ev-panel p{margin:0;font-size:15px;line-height:1.55}
+.lf-ev-panel dl{margin:16px 0 0;display:grid;gap:8px}
+.lf-ev-panel dl div{display:grid;grid-template-columns:70px minmax(0,1fr);gap:10px;font-size:14px;align-items:baseline}
+.lf-ev-panel dt{color:var(--mut);font-weight:650}
+.lf-ev-panel dd{margin:0}
+.lf-ev-panel dd code{display:inline-block;font-size:12px;padding:2px 7px;margin:0 4px 4px 0;border-radius:6px;background:color-mix(in srgb,var(--ink) 7%,transparent)}
+
+/* Heartbeat */
+.lf-hb{margin-top:clamp(24px,3.4vw,36px)}
+.lf-hb h3{font-size:17px;margin:0 0 30px}
+.lf-hb-track{position:relative;height:64px;margin:0 6px}
+.lf-hb-bar{position:absolute;left:0;right:0;top:12px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--good) 0%,var(--good) 40%,var(--warn) 74%,var(--bad) 76%,var(--bad) 100%);opacity:.75}
+.lf-hb-lim{position:absolute;left:75%;top:0;width:2px;height:28px;background:var(--bad)}
+.lf-hb-m{position:absolute;top:24px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;font-size:12.5px;color:var(--mut);white-space:nowrap;font-family:"Space Mono",ui-monospace,monospace}
+.lf-hb-m.is-start{transform:none;align-items:flex-start}
+.lf-hb-m.is-end{transform:translateX(-100%);align-items:flex-end}
+.lf-hb-m b{font-size:13px;color:var(--ink)}
+.lf-hb-m.is-off b{color:var(--bad)}
+.lf-hb-m::before{content:"";position:absolute;top:-16px;width:10px;height:10px;border-radius:50%;background:var(--card);border:2px solid var(--dn-fill)}
+.lf-hb-m.is-start::before{left:-6px}
+.lf-hb-m.is-end::before{right:-6px}
+.lf-hb-m.is-off::before{border-color:var(--bad)}
+.lf-cap{margin:14px 0 0;font-size:13.5px;color:var(--mut);line-height:1.5}
+
+/* Load explorer */
+.lf-load{margin-top:clamp(34px,5vw,52px);padding:clamp(18px,2.6vw,28px);border-radius:24px;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 72%,transparent)}
+.lf-load-head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:18px}
+.lf-load-head h3{margin:0;font-size:18px}
+.lf-load-pick{display:flex;flex-wrap:wrap;gap:8px}
+.lf-load-pick .ck-chip{cursor:pointer}
+.lf-load-pick .ck-chip[aria-pressed=true]{border-color:var(--dn);color:var(--dn);background:var(--ck-soft)}
+.lf-load-body{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(16px,3vw,32px);align-items:end}
+.lf-bars{position:relative;height:220px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-items:end;padding:0 4px 26px;border-bottom:1px solid var(--line)}
+.lf-bar{position:relative;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.lf-bar span{display:block;width:min(64px,80%);border-radius:10px 10px 4px 4px;background:color-mix(in srgb,var(--dn-fill) 45%,transparent);transition:background .2s}
+.lf-bar.is-bad span{background:color-mix(in srgb,var(--bad) 45%,transparent)}
+.lf-bar.is-on span{background:var(--dn-fill)}
+.lf-bar.is-bad.is-on span{background:var(--bad)}
+.lf-bar b{position:absolute;bottom:-24px;font-size:13px;color:var(--mut);font-family:"Space Mono",ui-monospace,monospace}
+.lf-target{position:absolute;left:0;right:0;height:0;border-top:2px dashed var(--lf-or)}
+.lf-target em{position:absolute;right:0;top:-22px;font-style:normal;font-size:12px;font-weight:700;color:var(--lf-or)}
+.lf-load-panel{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.lf-load-panel div{padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--mut) 8%,transparent)}
+.lf-load-panel dt{font-size:12.5px;color:var(--mut)}
+.lf-load-panel dd{margin:4px 0 0;font-size:18px;font-weight:800;font-variant-numeric:tabular-nums}
+.lf-load-panel .lf-diag{grid-column:1/-1}
+.lf-diag-best dd{color:var(--good)}
+.lf-diag-bad dd{color:var(--bad)}
+.lf-load-panel p{grid-column:1/-1;margin:0;font-size:12.5px;color:var(--mut)}
+
+/* Results */
+.lf-res{margin-top:clamp(34px,5vw,56px);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(16px,3vw,36px);align-items:start}
+.lf-res h3{font-size:16px;margin:0 0 12px}
+.lf-att table{width:100%;border-collapse:collapse;font-size:14px}
+.lf-att th,.lf-att td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.45}
+.lf-att thead th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.lf-att tbody th{font-weight:700}
+.lf-st{display:inline-block;margin:0 4px 4px 0;font-size:10.5px;font-weight:800;letter-spacing:.05em;padding:2px 8px;border-radius:999px;text-transform:uppercase}
+.st-ok{background:color-mix(in srgb,var(--good) 14%,transparent);color:var(--good)}
+.st-calc{background:color-mix(in srgb,var(--warn) 16%,transparent);color:var(--warn)}
+.lf-lim ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.lf-lim li{position:relative;padding-left:22px;font-size:15px;line-height:1.5;color:var(--mut)}
+.lf-lim li::before{content:"";position:absolute;left:2px;top:.55em;width:9px;height:9px;border-radius:3px;background:var(--lf-or)}
+
+@media (max-width:980px){
+ .lf-rt,.lf-load-body,.lf-res{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:620px){
+ .lf-load-panel{grid-template-columns:1fr 1fr}
+ .lf-hb-m{font-size:11px}
+ .lf-hb h3{margin-bottom:52px}
+ .lf-hb-m.is-end{top:-44px}
+ .lf-hb-m.is-end::before{top:auto;bottom:-28px}
+ .lf-att th,.lf-att td{padding:8px 4px}
+}
+.ck-lf .ck-svg .n.focus .body,html[data-theme=dark] .ck-lf .ck-svg .n.focus .body{fill:#0E7490;stroke:#0E7490}
+.ck-lf .ck-svg .n.focus .ic path{stroke:#FFFFFF}
