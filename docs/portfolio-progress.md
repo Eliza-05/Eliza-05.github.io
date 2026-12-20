@@ -23,7 +23,7 @@ Internal tracking for the interactive case studies on branch `design/obsidian-vi
 | NotiHouse-Pal | NotiHouse-Pal | yes | completed |
 | GeoPrioriza | GeoPrioriza | yes | completed |
 | ECIxpress v2 | ECIXPRESS | yes | completed |
-| SecureDeps | SecureDeps | yes | pending |
+| SecureDeps | SecureDeps | yes | completed |
 | LogiFlow | Logiflow | yes | pending |
 | SmartHome Valuator | SmartHomeValuator | yes | pending |
 | UrbanStyle | UrbanStyle | yes | pending |
@@ -87,3 +87,17 @@ Internal tracking for the interactive case studies on branch `design/obsidian-vi
 - Team (from the project management document, the final presentation and commit history): Elizabeth Correa, Esteban Aguilera, Sebastián Ortega, Sebastián Velásquez, Marlio Charry, Alison Valderrama. The management document lists five members; Alison Valderrama appears in the final presentation credits and in the orders and products commits.
 - Recognition: the "Winning Project · Software Development" badge comes from the existing portfolio data; no document in the project folder confirms it, so the case does not repeat it.
 - Pending: owner approval to publish the documents and presentations; confirmation of the team list (five or six members) and of the course recognition.
+
+## SecureDeps
+
+- Status: completed.
+- Sources: the IEEE-format paper (10 pages), the presentation (22 slides), the demo recording (2 min 53 s) and the public repository Eliza-05/SecureDeps (workflows, scripts, demo app, tests, dashboard, network security analysis and the architecture and threat model diagrams).
+- Implemented: STAR context with a detection-versus-remediation comparison; 7-step walkthrough from real clips of a pipeline run (SCA scan, remediation, fix PR, validation and Security Gate, secrets and SAST, merge, dashboard); full demo with chapters; an interactive remediation cycle (six steps with what each produces, plus the five dependency entries of the demo cycle with CVE and severity); one pipeline diagram rebuilt from the repository diagram (sequential and parallel tracks, artefacts, metrics, dashboard and Security tab) with selection, flows, zoom and full screen; OWASP before and after code tabs (SSRF, YAML, debug mode, HTTP headers, taken from the repository code and its security analysis); the pipeline threat model (six threats with status filter); results with documented limitations; engineering decisions; contribution by areas; documentation library; team; palette and typography from the project dashboard (violet, blue, cyan, deep indigo).
+- Corrections to the existing portfolio data: the demo metric changes from "≈ 2–5 min" to the average MTTR of about 2.2 minutes reported in the paper (the recorded run shows 1.8 minutes); CodeQL is removed from the stack because the pipeline only uses its SARIF upload action, and TruffleHog and Bandit are added; the text now says scans run on push and pull request and that fix PRs are validated by tests and a Security Gate.
+- Media: browser chrome and window borders are cropped from every clip and the demo; the poster frames avoid the merge dialog; presentation photos of team members are not used.
+- Validations: diagram geometry check in ES-dark and EN-light; interaction test (node selection, flows, zoom, full screen and Escape, keyboard, decisions, walkthrough 7/7 clips, hotspots, demo chapters, accessibility with no findings); remediation cycle, OWASP tabs (arrow keys) and threat filter tested in ES and EN; no horizontal overflow at 390 and 768; visual review on desktop (dark and light) and mobile. ECIxpress diagrams re-checked.
+- Verified figures (demo cycles in the public repository, from the paper and the recording): more than 25 Trivy entries in the initial scan; four packages with a CVE fix (one MEDIUM, three HIGH) plus one compatibility bump, five records per cycle; five PRs validated and none pending; average MTTR of about 2.2 minutes (2.19 minutes per cycle on the dashboard); the Security Gate blocked correctly in every case; nine tests passing, up from two; five active workflows. The NIST figure of more than 30 days is shown only as a literature reference.
+- Contribution (from the repository history, where every commit is hers): the five workflows, remediation and PR scripts for Python, Node.js and Java, metrics and dashboard, OWASP fixes and tests, pipeline hardening and technical documentation. The research, paper and presentation are credited to the four team members.
+- Team (from the paper and presentation): Elizabeth Correa, Juan Andrés Suárez, María Paula Rodríguez, Sebastián Ortega.
+- Recognition: the "1st Place · Security Seminar" badge comes from the existing portfolio data; no document in the project folder confirms it, so the case does not repeat it.
+- Links: the public repository and the public dashboard (both reachable). Documents stay "available on request" until the owner approves publication.

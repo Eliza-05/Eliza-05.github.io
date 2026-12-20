@@ -1,0 +1,145 @@
+/* SecureDeps case study. Identity taken from the project's public dashboard:
+   violet #6B4EFF, blue #3B6EFF, cyan #00A8C8, purple #9B4EFF, ink #0F1035, page #F4F4FB,
+   deep indigo hero. Headings Montserrat, body DM Sans, code DM Mono (system fallbacks). */
+html.ck-on.ck-sd{--bg:#F4F4FB;--bg2:#EEEEF8;--ink:#0F1035;--mut:#4A4C7A;--card:#FFFFFF;--surface:#FFFFFF;--line:rgba(15,16,53,.12);--border:rgba(15,16,53,.12);--acc:#5A3DF0;
+ --ambient-1:rgba(107,78,255,.2);--ambient-2:rgba(59,110,255,.14);--ambient-3:rgba(0,168,200,.1);--ambient-4:rgba(155,78,255,.06);--glass:rgba(255,255,255,.72);--iri:linear-gradient(108deg,#6B4EFF,#3B6EFF,#00A8C8);
+ --dn:#5A3DF0;--dn-fill:#6B4EFF;--on-dn:#FFFFFF;--hl:#3B6EFF;--hl-soft:#C9C0FF;--pt:#3D2FB5;--pt-deep:#1E1A5E;--deep:#1E1A5E;--deep-ink:#0F1035;--on-deep:#F1EEFF;
+ --ext-fill:#EEEEF8;--ext-line:#DDDDF0;--canvas:#FFFFFF;--ck-canvas:#FFFFFF;--ck-soft:rgba(107,78,255,.1);
+ --grad-pt:linear-gradient(150deg,#2B1F8C 0%,#141047 100%);--grad-or:linear-gradient(90deg,#6B4EFF 0%,#3B6EFF 100%);
+ --ma:#5A3DF0;--mb:#2F5FE6;--mc:#00809A;--warn:#B45309;--bad:#C2253A;--good:#0F7B5F}
+html.ck-on.ck-sd[data-theme=dark]{--bg:#0C0C24;--bg2:#13133A;--ink:#ECEBFF;--mut:#A9A8D6;--card:#17173F;--surface:#17173F;--line:rgba(236,235,255,.13);--border:rgba(236,235,255,.13);--acc:#A897FF;
+ --ambient-1:rgba(107,78,255,.24);--ambient-2:rgba(59,110,255,.16);--ambient-3:rgba(0,168,200,.1);--ambient-4:rgba(155,78,255,.08);--glass:rgba(23,23,63,.66);--iri:linear-gradient(108deg,#8E78FF,#6A93FF,#38C7E3);
+ --dn:#A897FF;--dn-fill:#7B62FF;--on-dn:#FFFFFF;--hl:#6A93FF;--hl-soft:#A897FF;--pt:#B3A6FF;--pt-deep:#241E6B;--deep:#241E6B;--deep-ink:#0C0C24;--on-deep:#F1EEFF;
+ --ext-fill:#1B1B47;--ext-line:#2E2E66;--canvas:#121236;--ck-canvas:#121236;--ck-soft:rgba(168,151,255,.12);
+ --grad-pt:linear-gradient(150deg,#2B1F8C 0%,#0C0C24 100%);--grad-or:linear-gradient(90deg,#8E78FF 0%,#6A93FF 100%);
+ --ma:#A897FF;--mb:#8AAAFF;--mc:#5FD3EA;--warn:#F2B661;--bad:#FF8A9A;--good:#5FD8B0}
+.ck-sd{--ck-ar:1280/666}
+html.ck-sd #case .cs-vis.ck-hero{--hero-pos:50% 0%}
+.ck-sd .ck-logo{font-family:Montserrat,"DM Sans",Inter,system-ui,sans-serif;font-weight:800;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
+.ck-sd .ck-logo b{color:#A897FF;font-weight:800}
+.sd-mark{width:34px;height:34px;flex:none;filter:drop-shadow(0 8px 14px rgba(0,0,0,.28))}
+.ck-sd code,.ck-sd pre{font-family:"DM Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+
+/* Detection vs remediation gap */
+.sd-gap{margin:0;align-self:center;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px;border-radius:24px;background:var(--grad-pt);box-shadow:0 30px 60px -40px rgba(15,16,53,.85)}
+.sd-gap-col{padding:18px;border-radius:16px;color:#E6E3FF}
+.sd-gap-col.is-sd{background:rgba(255,255,255,.08);border:1px solid rgba(168,151,255,.4)}
+.sd-gap-col h3{margin:0 0 12px;font-size:15px;color:#FFFFFF}
+.sd-gap-col ul{margin:0;padding:0;list-style:none;display:grid;gap:9px}
+.sd-gap-col li{display:block;position:relative;padding:0 0 0 26px;margin:0;font-size:14px;line-height:1.4}
+.sd-gap-col li::before{position:absolute;left:0;top:1px;width:17px;height:17px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800}
+.sd-gap-col li.sd-y::before{content:"✓";background:rgba(95,216,176,.2);color:#7BE6C2}
+.sd-gap-col li.sd-x::before{content:"✕";background:rgba(255,138,154,.18);color:#FF9DAB}
+.sd-gap-col li.sd-x{color:#B9B6E0}
+
+/* Remediation cycle */
+.sd-cycle{margin-top:34px;padding:clamp(18px,2.6vw,28px);border-radius:24px;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 72%,transparent)}
+.sd-steps{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.sd-steps li{position:relative}
+.sd-steps li:not(:last-child)::after{content:"";position:absolute;top:28px;left:calc(50% + 18px);right:calc(-50% + 18px);height:2px;background:var(--line);z-index:0}
+.sd-steps li.is-done::after{background:var(--dn-fill)}
+.sd-steps button{position:relative;z-index:1;width:100%;display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 4px;border:1px solid transparent;border-radius:14px;background:none;color:var(--ink);cursor:pointer;font:inherit;text-align:center}
+.sd-steps button:hover{background:var(--ck-soft)}
+.sd-steps button:focus-visible,.sd-pkg-list button:focus-visible,.sd-tabs button:focus-visible{outline:2px solid var(--dn);outline-offset:2px}
+.sd-steps button[aria-pressed=true]{border-color:color-mix(in srgb,var(--dn) 55%,transparent);background:var(--ck-soft)}
+.sd-n{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-weight:800;font-size:15px;border:2px solid var(--dn-fill);background:var(--canvas);color:var(--dn)}
+.sd-steps li.is-done .sd-n,.sd-steps button[aria-pressed=true] .sd-n{background:var(--dn-fill);color:#FFFFFF}
+.sd-steps b{font-size:15px}
+.sd-steps small{font-size:12px;color:var(--mut);font-weight:650}
+.sd-cycle-body{margin-top:20px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(16px,3vw,32px);align-items:start}
+.sd-panel{padding:18px 20px;border-radius:18px;background:color-mix(in srgb,var(--dn-fill) 9%,transparent);border-left:4px solid var(--dn-fill);min-height:200px}
+.sd-panel.is-pkg{background:color-mix(in srgb,var(--hl) 9%,transparent);border-left-color:var(--hl)}
+.sd-kick{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);font-weight:700}
+.sd-panel h3{font-size:19px;margin:8px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}
+.sd-panel h3 code{font-size:15px;color:var(--dn)}
+.sd-panel p{margin:0;font-size:15px;line-height:1.55}
+.sd-panel dl{margin:14px 0 0}
+.sd-panel dl div{display:grid;grid-template-columns:90px minmax(0,1fr);gap:10px;font-size:14px}
+.sd-panel dt{color:var(--mut);font-weight:650}
+.sd-panel dd{margin:0}
+.sd-panel dd code{display:inline-block;font-size:12px;padding:2px 7px;margin:0 4px 4px 0;border-radius:6px;background:color-mix(in srgb,var(--ink) 7%,transparent);word-break:break-all}
+.sd-pkgs h3{font-size:16px;margin:0 0 12px}
+.sd-pkg-list{display:grid;gap:6px}
+.sd-pkg-list button{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:9px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:14px;cursor:pointer;text-align:left}
+.sd-pkg-list button:hover{border-color:color-mix(in srgb,var(--dn) 45%,transparent)}
+.sd-pkg-list button[aria-pressed=true]{border-color:var(--hl);background:color-mix(in srgb,var(--hl) 8%,var(--card))}
+.sd-pkg-list code{font-weight:600;color:var(--dn)}
+.sd-ver{font-variant-numeric:tabular-nums;color:var(--mut);font-size:13px}
+.sd-sev{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.04em}
+.sev-high{background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad)}
+.sev-medium{background:color-mix(in srgb,var(--warn) 16%,transparent);color:var(--warn)}
+.sev-compat{background:color-mix(in srgb,var(--dn) 12%,transparent);color:var(--dn)}
+.sd-cap{margin:14px 0 0;font-size:13.5px;color:var(--mut);line-height:1.5}
+
+/* OWASP before / after */
+.sd-fix{margin-top:34px;border-radius:24px;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 72%,transparent);overflow:hidden}
+.sd-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.sd-tabs button{display:flex;flex-direction:column;gap:3px;align-items:flex-start;padding:14px 18px;border:0;border-right:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-weight:700;font-size:15px;cursor:pointer;text-align:left}
+.sd-tabs button:last-child{border-right:0}
+.sd-tabs button span{font-size:11.5px;letter-spacing:.1em;color:var(--mut)}
+.sd-tabs button:hover{background:var(--ck-soft)}
+.sd-tabs button[aria-selected=true]{background:var(--ck-soft);box-shadow:inset 0 -3px 0 var(--dn-fill)}
+.sd-fixpanel{padding:clamp(16px,2.4vw,26px)}
+.sd-fix-risk{margin:0 0 16px;font-size:15.5px;line-height:1.55}
+.sd-code{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.sd-code figure{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#0F1035}
+.sd-code figcaption{padding:8px 14px;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.sd-code .is-before figcaption{background:rgba(255,138,154,.16);color:#FF9DAB}
+.sd-code .is-after figcaption{background:rgba(95,216,176,.16);color:#7BE6C2}
+.sd-code pre{margin:0;padding:14px;overflow-x:auto;font-size:13px;line-height:1.55;color:#E6E3FF}
+
+/* Threat model */
+.sd-threats{margin-top:clamp(28px,4vw,44px)}
+.sd-th-head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.sd-th-head h3{font-size:18px;margin:0}
+.sd-th-filter{display:flex;flex-wrap:wrap;gap:8px}
+.sd-th-filter .ck-chip{cursor:pointer}
+.sd-th-filter .ck-chip[aria-pressed=true]{border-color:var(--dn);color:var(--dn);background:var(--ck-soft)}
+.sd-th-list{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.sd-th-list li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:start;padding:16px;border-radius:16px;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 70%,transparent)}
+.sd-th-list li[hidden]{display:none}
+.sd-th-id{font:800 13px/1 "DM Mono",ui-monospace,monospace;padding:7px 8px;border-radius:9px;background:var(--ck-soft);color:var(--dn)}
+.sd-th-list h4{margin:0 0 4px;font-size:15.5px}
+.sd-th-list p{margin:0;font-size:14px;line-height:1.5;color:var(--mut)}
+.sd-th-list p.sd-th-ctl{margin-top:6px;color:var(--ink)}
+.sd-th-st{font-size:11px;font-weight:800;letter-spacing:.05em;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.st-ok{background:color-mix(in srgb,var(--good) 14%,transparent);color:var(--good)}
+.st-part{background:color-mix(in srgb,var(--warn) 16%,transparent);color:var(--warn)}
+.st-open{background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad)}
+
+/* Results */
+.sd-res{margin-top:clamp(34px,5vw,56px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(16px,3vw,36px);align-items:start}
+.sd-res h3{font-size:16px;margin:0 0 12px}
+.sd-tbl dl{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sd-tbl dl div{padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--mut) 8%,transparent)}
+.sd-tbl dt{font-size:12.5px;color:var(--mut)}
+.sd-tbl dd{margin:4px 0 0;font-size:15px;font-weight:800}
+.sd-lim ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.sd-lim li{position:relative;padding-left:22px;font-size:15px;line-height:1.5;color:var(--mut)}
+.sd-lim li::before{content:"";position:absolute;left:2px;top:.55em;width:9px;height:9px;border-radius:3px;background:var(--warn)}
+
+@media (max-width:980px){
+ .sd-cycle-body,.sd-res{grid-template-columns:minmax(0,1fr)}
+ .sd-steps{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:10px}
+ .sd-steps li:nth-child(3)::after{display:none}
+ .sd-tabs{grid-template-columns:1fr 1fr}
+ .sd-tabs button:nth-child(2){border-right:0}
+ .sd-tabs button:nth-child(-n+2){border-bottom:1px solid var(--line)}
+ .sd-code,.sd-th-list{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:620px){
+ .sd-gap{grid-template-columns:1fr}
+ .sd-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .sd-steps li:nth-child(even)::after{display:none}
+ .sd-steps li:nth-child(3)::after{display:block}
+ .sd-tbl dl{grid-template-columns:1fr}
+ .sd-th-list li{grid-template-columns:auto minmax(0,1fr)}
+ .sd-th-st{grid-column:2;justify-self:start}
+ .sd-pkg-list button{grid-template-columns:minmax(0,1fr) auto}
+ .sd-ver{grid-column:1;grid-row:2}
+}
+.ck-sd .ck-svg .n.focus .body{fill:#3D2FB5;stroke:#3D2FB5}
+.ck-sd .ck-svg .n.focus .ic path{stroke:#FFFFFF}
+html[data-theme=dark] .ck-sd .ck-svg .n.focus .body{fill:#5A3DF0;stroke:#5A3DF0}
+/* The dashboard capture already carries the SecureDeps logo, so the overlay mark would cover its figures. */
+html.ck-sd #case .ck-hero-mark{display:none}

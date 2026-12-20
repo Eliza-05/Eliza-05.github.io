@@ -10,7 +10,7 @@ for (const f of ['data.js', 'visuals.js', 'covers.js', 'concept.js']) vm.runInCo
 const { EC, PV, COVER, C } = sandbox;
 
 const PAL = { geoprioriza: ['#102238', '#00A599', '#BED600', '#3DB7E4'], notihouse: ['#2A1416', '#C4223B', '#FF97A6', '#F0A860'], ecixpress: ['#2A1A0C', '#E7A93F', '#FFCC4D', '#E2725B'],
-  securedeps: ['#3a0f1e', '#ff4d5a', '#ff9f43', '#ff6fb5'], logiflow: ['#062b3d', '#12c4e8', '#7cf2c9', '#3d6bff'], smarthome: ['#3a2508', '#f5c04a', '#ff7a59', '#ffe6a8'],
+  securedeps: ['#141047', '#6B4EFF', '#3B6EFF', '#00A8C8'], logiflow: ['#062b3d', '#12c4e8', '#7cf2c9', '#3d6bff'], smarthome: ['#3a2508', '#f5c04a', '#ff7a59', '#ffe6a8'],
   dinno: ['#10252B', '#F46935', '#FF8456', '#2B6F7C'], powershell: ['#0F2B23', '#2F8F80', '#6EC8BD', '#AAD69D'] };
 const esc = C.esc;
 /* DiNNo keeps its own brand palette (petrol, orange, ivory) on its standalone page. */
@@ -26,7 +26,7 @@ function page(p, i) {
   const aw = EC.awards.find(a => a.project === p.id);
   const tiles = [[p.year, p.team], aw ? [aw.title.split(' · ')[0], aw.title.split(' · ')[1] || aw.org] : null, [String(p.stack.length), 'technologies · ' + p.stack.slice(0, 3).join(', ')]].filter(Boolean);
   const specs = `<div class="specs">${tiles.map(t => `<div class="spec"><b>${esc(t[0])}</b><span>${esc(t[1])}</span></div>`).join('')}</div>${(p.features || []).length ? `<div class="hl"><h2>Highlights</h2><ul>${p.features.map(f => `<li>${esc(f)}</li>`).join('')}</ul></div>` : ''}`;
-  if (['dinno', 'powershell', 'notihouse', 'geoprioriza', 'ecixpress'].includes(p.id)) body = body.replace('<p class="cs-links">', `<p class="cs-links"><a href="../../#/case/${p.id}">Interactive case study</a> · `);
+  if (['dinno', 'powershell', 'notihouse', 'geoprioriza', 'ecixpress', 'securedeps'].includes(p.id)) body = body.replace('<p class="cs-links">', `<p class="cs-links"><a href="../../#/case/${p.id}">Interactive case study</a> · `);
   body = body.replace(/(<div class="cs-metric">[\s\S]*?<\/div>)/, `$1${specs}`);
   const title = `${p.name} · Elizabeth Correa Suárez`, url = `${SITE}work/${p.id}/`;
   return `<!doctype html>
