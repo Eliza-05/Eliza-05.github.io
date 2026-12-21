@@ -26,45 +26,29 @@
     });
   }
 
-  /* A first engineering diagram: conceptual, based on the documented design. */
-  function architecturePreview(p) {
-    if (p.id !== 'notihouse') return '';
-    return `<section class="architecture-panel" aria-label="Architecture overview">
-      <span class="section-kicker">Technical deep dive / Concept</span><h2>How the system works.</h2>
-      <p>A simplified architecture view based on the project's documented design. The NestJS API owns business rules and persistence; workflows use its restricted API. Final architecture and demo assets will be added after review.</p>
-      <svg class="arch-diagram" viewBox="0 0 620 320" role="img" aria-label="React communicates with NestJS. NestJS owns PostgreSQL persistence and integrates with n8n; n8n workflows use Gemini for extraction. Human review controls final records.">
-        <g class="connector"><path d="M310 70V106"/><path d="M225 147H155V209"/><path d="M395 147H465V209"/><path d="M465 267V289H310V271"/></g>
-        <g><rect class="node" x="225" y="15" rx="12" width="170" height="55"/><text class="label" x="310" y="37" text-anchor="middle">React</text><text class="sub" x="310" y="54" text-anchor="middle">User · human review</text></g>
-        <g><rect class="node primary" x="225" y="106" rx="12" width="170" height="82"/><text class="label" x="310" y="137" text-anchor="middle">NestJS API</text><text class="sub" x="310" y="155" text-anchor="middle">Business rules · REST</text><text class="sub" x="310" y="171" text-anchor="middle">JWT · validation</text></g>
-        <g><rect class="node" x="70" y="209" rx="12" width="170" height="62"/><text class="label" x="155" y="235" text-anchor="middle">PostgreSQL</text><text class="sub" x="155" y="254" text-anchor="middle">Persistence · approved data</text></g>
-        <g><rect class="node" x="380" y="209" rx="12" width="170" height="62"/><text class="label" x="465" y="235" text-anchor="middle">n8n</text><text class="sub" x="465" y="254" text-anchor="middle">Workflow orchestration</text></g>
-        <g><rect class="node" x="254" y="220" rx="10" width="112" height="51"/><text class="label" x="310" y="241" text-anchor="middle">Gemini</text><text class="sub" x="310" y="257" text-anchor="middle">AI extraction</text></g>
-      </svg>
-      <div class="arch-notes">
-        <details><summary>API &amp; persistence</summary><p>The backend owns validation, access control and database writes. Workflows do not write to the database directly.</p></details>
-        <details><summary>Human-in-the-loop</summary><p>AI produces proposals; the user reviews, edits, accepts or rejects them before a final record is created.</p></details>
-        <details><summary>Workflow isolation</summary><p>n8n handles periodic and AI-assisted tasks through restricted API calls.</p></details>
-        <details><summary>My contribution</summary><p>${esc(p.i)}</p></details>
-      </div>
-    </section>`;
-  }
   /* case study markup, styled by each concept */
-  function caseHTML(p, o = {}) {
-    const ink = o.dark ? { dark: true } : {};
-    return `<div class="cs-top"><button class="cs-back" type="button" data-back><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>${o.backLabel || 'All work'}</button><span class="cs-meta">${esc(p.year)} · ${esc(p.team)}</span></div>
-      <div class="cs-vis" style="--a:${PV.accent[p.id]}">${PV.svg(p.id, ink)}</div>
-      ${p.badge ? `<p class="cs-badge" style="--a:${PV.accent[p.id]}">${esc(p.badge)}</p>` : ''}
-      <h1 class="cs-title">${esc(p.name)}</h1><p class="cs-sub">${esc(p.subtitle)}</p>
-      <div class="cs-metric"><b style="color:${PV.accent[p.id]}">${esc(p.metric.value)}</b><span>${esc(p.metric.label)}</span><em>${esc(p.metric.type)}</em></div>
-      <div class="cs-cols"><div><h2>Challenge</h2><p>${esc(p.challenge)}</p><h2>Solution</h2><p>${esc(p.solution)}</p><h2>Key decisions</h2><ul class="cs-dec">${(p.decisions || []).map(d => `<li><b>${esc(d[0])}</b><span>${esc(d[1])}</span></li>`).join('')}</ul></div>
-      <div><h2>Team</h2><p>${esc(p.we)}</p><h2>My part</h2><p>${esc(p.i)}</p><h2>Results</h2><p>${esc(p.results)}</p><h2>Stack</h2><div class="cs-chips">${p.stack.map(s => `<span>${esc(s)}</span>`).join('')}</div>
-      ${p.note ? `<p class="cs-note">${esc(p.note)}</p>` : ''}<p class="cs-links">${(p.links || []).map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join(' · ')}</p></div></div>${architecturePreview(p)}`;
-  }
+  function caseHTML(p,o={}){
+ const es=window.AURORA_ES,L=(a,b)=>es?a:b,ink=o.dark?{dark:true}:{},sections=[['problem',L('El reto','Challenge')],['demo',L('Demo','Demo')],['engineering',L('Ingeniería','Engineering')],['contribution',L('Mi aporte','My contribution')],['outcome',L('Resultados','Outcomes')]];
+ const card=(n,t,d)=>`<article class="case-card story-motion"><span class="n">${n}</span><h3>${esc(t)}</h3><p>${esc(d||'')}</p></article>`;
+ const features=p.features||[],decisions=p.decisions||[];
+ return `<div class="cs-top"><button class="cs-back" type="button" data-back>‹ ${L('Volver a proyectos','Back to projects')}</button><span class="cs-meta">${esc(p.year)} · ${esc(p.team)}</span></div>
+ <div class="cs-vis" style="--a:${PV.accent[p.id]}">${PV.svg(p.id,ink)}</div>${p.badge?`<p class="cs-badge" style="--a:${PV.accent[p.id]}">${esc(p.badge)}</p>`:''}
+ <h1 class="cs-title">${esc(p.name)}</h1><p class="cs-sub">${esc(p.subtitle)}</p><div class="cs-metric"><b style="color:${PV.accent[p.id]}">${esc(p.metric.value)}</b><span>${esc(p.metric.label)}</span><em>${esc(p.metric.type)}</em></div>
+ <nav class="case-toc" aria-label="${L('Capítulos del proyecto','Project chapters')}"><button type="button" class="case-nav-back" data-back aria-label="${L('Volver a proyectos','Back to projects')}">‹ <span>${L('Proyectos','Projects')}</span></button><div class="case-nav-tabs">${sections.map(([id,t],i)=>`<button type="button" data-chapter="${id}" aria-current="${i===0}">${t}</button>`).join('')}</div><div class="case-prefs"><button type="button" data-case-lang aria-label="${es?'English version':'Versión en español'}">${es?'EN':'ES'}</button><button type="button" data-case-theme aria-label="${L('Cambiar tema','Switch theme')}">${document.documentElement.dataset.theme==='dark'?'☀':'☾'}</button></div></nav>
+ <section class="case-chapter" id="case-problem"><div class="kicker story-motion">01 / ${L('Contexto y reto','Context & challenge')}</div><h2 class="story-motion">${L('El problema, primero.','The problem, first.')}</h2><p class="story-motion">${esc(p.card)}</p><div class="case-duo">${card('01',L('Situación','Situation'),p.challenge)}${card('02',L('Solución','Solution'),p.solution)}</div></section>
+ <section class="case-chapter" id="case-demo"><div class="kicker story-motion">02 / ${L('Experiencia del producto','Product experience')}</div><h2 class="story-motion">${L('De la teoría a la práctica.','From theory to practice.')}</h2><p class="story-motion">${L('Recorre la solución paso a paso, desde la primera interacción hasta el resultado.','Explore the solution step by step, from the first interaction to the outcome.')}</p><div class="demo-mount"></div><div class="demo-full story-motion"><strong>${L('Demo completa','Full demo')}</strong><p>${L('Video del proyecto pendiente de incorporar.','Project video pending.')}</p></div></section>
+ <section class="case-chapter" id="case-engineering"><div class="kicker story-motion">03 / ${L('Ingeniería y arquitectura','Engineering & architecture')}</div><h2 class="story-motion">${L('Cómo está construido.','How it is built.')}</h2><div class="case-arc-mount"></div><h3 class="story-motion">${L('Tecnologías','Technology stack')}</h3><div class="tech-cloud story-motion">${p.stack.map(t=>`<span>${esc(t)}</span>`).join('')}</div>
+ ${features.length?`<div class="feature-ctrl"><h3>${L('Explora las funcionalidades','Explore the features')}</h3><div><button data-slide="-1" aria-label="${L('Anterior','Previous')}">‹</button><button data-slide="1" aria-label="${L('Siguiente','Next')}">›</button></div></div><div class="feature-track">${features.map((f,i)=>card(String(i+1).padStart(2,'0'),f,L('Funcionalidad del proyecto','Project feature'))).join('')}</div>`:''}
+ <h3 class="story-motion">${L('Decisiones técnicas','Technical decisions')}</h3>${decisions.length?decisions.map(([d,x],i)=>`<details class="decision-card story-motion"><summary>${esc(d)}</summary><p>${esc(x)}</p></details>`).join(''):`<p>${L('Decisiones adicionales pendientes de documentar.','Additional decisions to be documented.')}</p>`}</section>
+ <section class="case-chapter" id="case-contribution"><div class="kicker story-motion">04 / ${L('Trabajo y responsabilidad','Work & ownership')}</div><h2 class="story-motion">${L('Lo que aporté.','What I contributed.')}</h2><div class="case-duo">${p.we?card('01',L('Trabajo en equipo','Team contribution'),p.we):card('01',L('Modalidad','Project type'),p.team)}${card('02',L('Mi aporte individual','My individual contribution'),p.i)}</div></section>
+ <section class="case-chapter" id="case-outcome"><div class="kicker story-motion">05 / ${L('Validación e impacto','Validation & impact')}</div><h2 class="story-motion">${L('Resultados que cuentan.','Results that matter.')}</h2><div class="case-results story-motion">${p.badge?`<span class="n">${esc(p.badge)}</span>`:''}<span class="big">${esc(p.metric.value)}</span><p>${esc(p.metric.label)} · ${esc(p.metric.type)}</p><p>${esc(p.results)}</p></div>${p.note?`<p class="cs-note">${esc(p.note)}</p>`:''}<div class="case-links">${(p.links||[]).map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.label)} ↗</a>`).join('')}</div><button class="btn s" data-back>${L('Volver a la galería','Back to gallery')} ←</button></section>`;
+}
+
 
   /* hash router with a shared-element morph: [data-case="id"] cards contain [data-morph] (visual) and [data-morph-title] */
   function cases({ view, list, onOpen, onClose, dark, backLabel }) {
     const vt = !!document.startViewTransition && !reduce; let last = null;
-    const card = id => document.querySelector(`[data-case="${id}"]`);
+    const card = id => [...document.querySelectorAll(`[data-case="${id}"]`)].find(el=>el.getClientRects().length)||null;
     const tag = (root, on) => { if (!root) return; const v = root.querySelector('[data-morph],.cs-vis'), t = root.querySelector('[data-morph-title],.cs-title'); if (v) v.style.viewTransitionName = on ? 'cs-vis' : ''; if (t) t.style.viewTransitionName = on ? 'cs-title' : ''; };
     function render(id) {
       const p = id && byId[id];
@@ -83,7 +67,7 @@
       } else doit();
       setTimeout(() => { const f = opening ? view.querySelector('[data-back]') : card(last); f && f.focus({ preventScroll: true }); }, vt ? 650 : 30);
     }
-    view.addEventListener('click', e => { if (e.target.closest('[data-back]')) { history.length > 1 ? history.back() : (location.hash = ''); } });
+    view.addEventListener('click', e => { if (e.target.closest('[data-back]')) { location.hash = '#work'; } });
     addEventListener('hashchange', () => go(routeId()));
     addEventListener('keydown', e => { if (e.key === 'Escape' && routeId()) history.back(); });
     if (routeId()) render(routeId());

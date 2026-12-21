@@ -30,6 +30,7 @@ async function run(browser, base, label, ctxOpts, touch) {
   await p.goto(base + '/?lang=es&theme=dark', { waitUntil: 'networkidle' });
   await center(p); await p.waitForTimeout(800);
   for (let k = 0; k < 8; k++) {
+    await center(p); await p.waitForTimeout(300); // the page can shift while sections reveal; keep the gallery in view
     const h = await frontHits(p);
     check(h.hit === h.total, `${label}: card ${h.i} (${h.id}) in front receives the pointer (${h.hit}/${h.total})`);
     await p.click('#sp [data-d="1"]'); await p.waitForTimeout(900);

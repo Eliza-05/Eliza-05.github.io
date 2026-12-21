@@ -6,7 +6,7 @@ const ROOT = path.resolve(__dirname, '..'), SITE = 'https://eliza-05.github.io/'
 const style = { setProperty() {} };
 const sandbox = { console, matchMedia: () => ({ matches: false }), document: { getElementById: () => ({}), createElement: () => ({ style }), head: { appendChild() {} }, querySelector: () => null } };
 sandbox.window = sandbox; vm.createContext(sandbox);
-for (const f of ['data.js', 'visuals.js', 'covers.js', 'concept.js']) vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), sandbox, { filename: f });
+for (const f of ['data.js', 'visuals.js', 'covers.js', 'tools/static-case.js']) vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), sandbox, { filename: f });
 const { EC, PV, COVER, C } = sandbox;
 
 const PAL = { geoprioriza: ['#102238', '#00A599', '#BED600', '#3DB7E4'], notihouse: ['#2A1416', '#C4223B', '#FF97A6', '#F0A860'], ecixpress: ['#2A1A0C', '#E7A93F', '#FFCC4D', '#E2725B'],
@@ -35,7 +35,7 @@ function page(p, i) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(title)}</title>
-<meta name="description" content="${esc(p.card)}">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml"><meta name="description" content="${esc(p.card)}">
 <link rel="canonical" href="${url}">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(p.subtitle)}"><meta property="og:type" content="article"><meta property="og:url" content="${url}">
 <link rel="preload" as="font" type="font/woff2" href="../../fonts/inter-tight-latin.woff2" crossorigin>

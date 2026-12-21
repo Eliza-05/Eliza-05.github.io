@@ -27,7 +27,7 @@
     { n: 'Epidemic simulation', d: 'Agent-based outbreak simulation with limited hospital capacity, in Pygame.', c: 'jc', r: 'hospital-capacity-simulation' },
     { n: 'Stellar luminosity', d: 'Regression workshop that predicts the luminosity of stars.', c: 'jc', r: 'Regression-StellarLuminosity' }
   ];
-  const CAT = { cs: 'Case study', ai: 'AI & Data', sw: 'Software & Product', jc: 'Java, Cloud & Simulation' };
+  const CAT = { ai: 'AI & Data', sw: 'Software & Product', jc: 'Java, Cloud & Simulation' };
   const arrow = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>';
 
   let K = {};
@@ -41,12 +41,12 @@
     $$('#mcards .pc, #more h3').forEach(el => { K.io.observe(el); if (el.classList.contains('pc')) K.tilt(el, 4); });
 
     /* project library with filters */
-    const rows = [...CASES.map(p => ({ n: p.name, d: p.card, c: 'cs', id: p.id })), ...LIB];
+    const rows = [...LIB];
     const lf = $('#lf2'), lg = $('#lgrid');
     lf.innerHTML = [['all', 'All'], ...Object.entries(CAT)].map(([k, v], i) => `<button type="button" data-k="${k}" aria-pressed="${i === 0}">${v}</button>`).join('');
     lg.innerHTML = rows.map(r => {
       const href = r.id ? `work/${r.id}/` : GH + r.r, ext = r.id ? '' : ' target="_blank" rel="noopener"';
-      return `<a class="li${r.f ? ' feat' : ''}" data-c="${r.c}" href="${href}"${r.id ? ` data-open="${r.id}"` : ''}${ext}><span class="tg">${r.f ? 'Featured · ' : ''}${CAT[r.c]}</span><b>${esc(r.n)}</b><span class="ds">${esc(r.d)}</span><span class="ar">${r.id ? 'Read the case' : 'View on GitHub'} ${arrow}</span></a>`;
+      return `<a class="li${r.f ? ' feat' : ''}" data-c="${r.c}" href="${href}"${r.id ? ` data-open="${r.id}"` : ''}${ext}>${r.f && r.id ? `<span class="lcov" style="background-image:url(assets/aurora/cover-${r.id}.webp)" aria-hidden="true"></span>` : ''}<span class="tg">${r.f ? 'Featured · ' : ''}${CAT[r.c]}</span><b>${esc(r.n)}</b><span class="ds">${esc(r.d)}</span><span class="ar">${r.id ? 'Read the case' : 'View on GitHub'} ${arrow}</span></a>`;
     }).join('');
     lf.addEventListener('click', e => {
       const b = e.target.closest('button'); if (!b) return;
@@ -63,7 +63,7 @@
   function palette() {
     const box = $('#pal'), btn = $('#skb');
     const items = [];
-    [['Selected work', '#work'], ['Technical ecosystem', '#expertise'], ['Awards', '#awards'], ['Project library', '#library'], ['About', '#about'], ['Contact', '#contact']].forEach(([t, h]) => items.push({ g: 'Sections', t, s: '', go: () => { document.querySelector(h).scrollIntoView({ behavior: K.R ? 'auto' : 'smooth' }); } }));
+    [['Selected work', '#work'], ['Awards', '#awards'], ['Project library', '#library'], ['About', '#about'], ['Contact', '#contact']].forEach(([t, h]) => items.push({ g: 'Sections', t, s: '', go: () => { document.querySelector(h).scrollIntoView({ behavior: K.R ? 'auto' : 'smooth' }); } }));
     CASES.forEach(p => items.push({ g: 'Case studies', t: p.name, s: p.subtitle, kw: [p.card, p.stack.join(' '), p.tags.join(' '), p.badge || ''].join(' '), dot: PV.accent[p.id], go: () => openCase(p.id) }));
     EC.awards.forEach(a => items.push({ g: 'Awards', t: a.title, s: a.project && C.byId[a.project] ? C.byId[a.project].name : a.org, kw: a.org + ' ' + a.year, go: () => a.project ? openCase(a.project) : $('#awards').scrollIntoView({ behavior: K.R ? 'auto' : 'smooth' }) }));
     (EC.capabilities || []).forEach(c => { const ps = (c.projects || []).map(id => C.byId[id]).filter(Boolean); items.push({ g: 'Skills', t: c.name, s: c.tech.slice(0, 5).join(' · '), kw: c.text + ' ' + c.tech.join(' '), q: c.tech[0] && ps.length ? null : null, go: () => setQ(c.name), keep: true, rel: ps.map(p => p.id) }); });
@@ -107,54 +107,34 @@
 
   /* ---------- spatial gallery: eight glass windows on a ring, lit like a studio ---------- */
   function spatial() {
-    const sp = $('#sp'), b = $('#spb'); const N = CASES.length, STEP = 360 / N;
-    sp.innerHTML = `<div class="sp-light" aria-hidden="true"></div><div class="sp-top"><p><b>Case studies in space</b><span>Drag, scroll or use the arrow keys to turn the ring. The front window opens its case.</span></p><button type="button" class="sp-x" data-x aria-label="Close spatial gallery"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
-      <div class="sp-stage"><div class="sp-ring" id="spr">${CASES.map((p, i) => { const P = K.PAL[p.id] || K.PAL.ecixpress; return `<button type="button" class="win" data-i="${i}" style="--i:${i};--c0:${P[0]};--c1:${P[1]};--c2:${P[2]};--c3:${P[3]}" aria-label="${esc(p.name)}: ${esc(p.subtitle)}"><span class="v cov${COVER.has(p.id) ? ' scn' : ''}">${K.art(p.id)}</span><span class="wt"><b>${esc(p.name)}</b><span>${esc(p.subtitle)}</span></span><span class="sheen" aria-hidden="true"></span></button>`; }).join('')}</div><div class="sp-floor" aria-hidden="true"></div></div>
-      <div class="sp-nav"><button type="button" data-d="-1" aria-label="Previous project"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m15 18-6-6 6-6"/></svg></button><span id="spn" aria-live="polite"></span><button type="button" data-d="1" aria-label="Next project"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m9 18 6-6-6-6"/></svg></button></div>`;
-    const ring = $('#spr'), wins = [...ring.children]; let ang = 0, target = 0, raf = 0, back = null, drag = null;
-    const front = () => ((Math.round(-target / STEP) % N) + N) % N;
-    function layout() { const w = wins[0].offsetWidth || 300; const R = Math.round(w / 2 / Math.tan(Math.PI / N) * 1.18); sp.style.setProperty('--R', R + 'px'); }
-    function paint() {
-      ring.style.transform = `translateZ(calc(var(--R) * -1)) rotateY(${ang}deg)`;
-      wins.forEach((w, i) => { let a = ((i * STEP + ang) % 360 + 540) % 360 - 180; const f = Math.cos(a * Math.PI / 180); w.style.setProperty('--lit', (.35 + .65 * Math.max(0, f)).toFixed(3)); w.style.setProperty('--sx', (50 - a / 1.8).toFixed(1) + '%'); w.classList.toggle('front', Math.abs(a) < STEP / 2); w.tabIndex = Math.abs(a) < STEP / 2 ? 0 : -1; });
-      const p = CASES[front()]; $('#spn').textContent = `${front() + 1} / ${N} · ${p.name}`;
-    }
-    function loop() { ang += (target - ang) * (K.R ? 1 : .12); paint(); if (Math.abs(target - ang) > .05) raf = requestAnimationFrame(loop); else { ang = target; paint(); raf = 0; } }
-    const kick = () => { if (!raf) raf = requestAnimationFrame(loop); };
-    const turn = d => { target = Math.round(target / STEP - d) * STEP; kick(); };
-    const goTo = i => { const cur = front(); let d = i - cur; if (d > N / 2) d -= N; if (d < -N / 2) d += N; turn(d); };
-    function open() { back = document.activeElement; sp.hidden = false; document.documentElement.classList.add('sp-open'); layout(); paint(); requestAnimationFrame(() => { sp.classList.add('on'); wins[front()].focus({ preventScroll: true }); }); if (!K.R) { target -= STEP * N; ang = target + 140; kick(); } }
-    function close(then) { sp.classList.remove('on'); document.documentElement.classList.remove('sp-open'); setTimeout(() => { sp.hidden = true; then ? then() : back && back.focus({ preventScroll: true }); }, K.R ? 0 : 320); }
-    b.addEventListener('click', open);
-    sp.addEventListener('click', e => {
-      if (drag && drag.moved) return;
-      if (e.target.closest('[data-x]')) return close();
-      const d = e.target.closest('[data-d]'); if (d) return turn(+d.dataset.d);
-      const w = e.target.closest('.win'); if (!w) return;
-      if (w.classList.contains('front')) { const id = CASES[+w.dataset.i].id; close(() => openCase(id)); } else goTo(+w.dataset.i);
-    });
-    sp.addEventListener('keydown', e => {
-      if (e.key === 'ArrowRight') { e.preventDefault(); turn(1); setTimeout(() => wins[front()].focus({ preventScroll: true }), 30); }
-      else if (e.key === 'ArrowLeft') { e.preventDefault(); turn(-1); setTimeout(() => wins[front()].focus({ preventScroll: true }), 30); }
-      else if (e.key === 'Escape') { e.stopPropagation(); close(); }
-      else if (e.key === 'Tab') { const f = [...sp.querySelectorAll('.sp-x,.win.front,.sp-nav button')]; const i = f.indexOf(document.activeElement); e.preventDefault(); f[(i + (e.shiftKey ? f.length - 1 : 1)) % f.length].focus({ preventScroll: true }); }
-    });
-    sp.addEventListener('wheel', e => { e.preventDefault(); target -= (Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY) * .12; clearTimeout(sp._t); sp._t = setTimeout(() => { target = Math.round(target / STEP) * STEP; kick(); }, 160); kick(); }, { passive: false });
-    sp.addEventListener('pointerdown', e => { if (e.target.closest('.sp-x,.sp-nav')) return; drag = { x: e.clientX, t: target, moved: false }; });
-    addEventListener('pointermove', e => {
-      if (!sp.hidden) { sp.style.setProperty('--lx', (e.clientX / innerWidth * 100).toFixed(1) + '%'); sp.style.setProperty('--ly', (e.clientY / innerHeight * 100).toFixed(1) + '%'); }
-      if (!drag) return; const dx = e.clientX - drag.x; if (Math.abs(dx) > 6) drag.moved = true; target = drag.t + dx * .28; kick();
-    });
-    addEventListener('pointerup', () => { if (!drag) return; target = Math.round(target / STEP) * STEP; kick(); const d = drag; setTimeout(() => { if (drag === d) drag = null; }, 0); });
-    addEventListener('resize', () => { if (!sp.hidden) { layout(); paint(); } });
-  }
+ const sp=$('#sp'), toggle=$('#spb'), work=$('#work'), featured=CASES.filter(p=>p.home), N=featured.length, STEP=360/N, es=window.AURORA_ES, L=(a,b)=>es?a:b;
+ sp.hidden=false;sp.classList.add('on','sp-inline');sp.removeAttribute('aria-modal');sp.setAttribute('role','region');sp.setAttribute('aria-label',L('Galería espacial de proyectos','Spatial project gallery'));
+ sp.innerHTML=`<div class="sp-light" aria-hidden="true"></div><div class="sp-top"><p><b>${L('Explora en 3D','Explore in 3D')}</b><span>${L('Arrastra horizontalmente o usa las flechas. Abre el proyecto que está al frente.','Drag horizontally or use the arrows. Open the project in front.')}</span></p><span class="sp-indicator">0${N} · ${L('PROYECTOS','PROJECTS')}</span></div>
+ <div class="sp-stage"><div class="sp-ring" id="spr">${featured.map((p,i)=>{const P=K.PAL[p.id]||K.PAL.ecixpress;return `<button type="button" class="win" data-i="${i}" data-case="${p.id}" style="--i:${i};--step:${STEP}deg;--c0:${P[0]};--c1:${P[1]};--c2:${P[2]};--c3:${P[3]}" aria-label="${esc(p.name)}: ${esc(p.subtitle)}"><span class="v cov${COVER.has(p.id)?' scn':''}" data-morph>${K.art(p.id)}</span><span class="wt"><b data-morph-title>${esc(p.name)}</b><span>${esc(p.subtitle)}</span></span><span class="sheen" aria-hidden="true"></span></button>`}).join('')}</div><div class="sp-floor" aria-hidden="true"></div></div>
+ <div class="sp-footer"><div class="sp-project" aria-live="polite"><span id="spn"></span><strong id="spname"></strong><p id="spdesc"></p></div><div class="sp-actions"><div class="sp-nav"><button type="button" data-d="-1" aria-label="${L('Proyecto anterior','Previous project')}">‹</button><button type="button" data-d="1" aria-label="${L('Proyecto siguiente','Next project')}">›</button></div><div class="sp-open-case"><button type="button" data-enter>${L('Explorar proyecto','Explore project')} ↗</button></div></div></div>`;
+ const ring=$('#spr'),wins=[...ring.children];let ang=0,target=0,raf=0,drag=null,ignoreClick=false;
+ const front=()=>((Math.round(-target/STEP)%N)+N)%N;
+ function layout(){const w=wins[0].offsetWidth||300;sp.style.setProperty('--R',Math.round(w/2/Math.tan(Math.PI/N)*1.18)+'px')}
+ function paint(){wins.forEach((w,i)=>{const a=((i*STEP+ang)%360+540)%360-180;w.style.transform=`translateZ(calc(var(--R) * -1)) rotateY(${a.toFixed(3)}deg) translateZ(var(--R))`;const f=Math.cos(a*Math.PI/180);w.style.setProperty('--lit',(.42+.58*Math.max(0,f)).toFixed(3));w.style.setProperty('--sx',(50-a/1.8).toFixed(1)+'%');w.classList.toggle('front',Math.abs(a)<STEP/2);w.tabIndex=Math.abs(a)<STEP/2?0:-1});const p=featured[front()];$('#spn').textContent=`${String(front()+1).padStart(2,'0')} / ${String(N).padStart(2,'0')}`;$('#spname').textContent=p.name;$('#spdesc').textContent=p.subtitle}
+ function loop(){ang+=(target-ang)*(K.R?1:.13);paint();if(Math.abs(target-ang)>.06)raf=requestAnimationFrame(loop);else{ang=target;paint();raf=0}}
+ const kick=()=>{if(!raf)raf=requestAnimationFrame(loop)},turn=d=>{target=Math.round(target/STEP-d)*STEP;kick()},goTo=i=>{let d=i-front();if(d>N/2)d-=N;if(d<-N/2)d+=N;turn(d)};
+ toggle.addEventListener('click',()=>{const list=work.classList.toggle('list-mode');toggle.setAttribute('aria-expanded',String(list));toggle.textContent=list?L('Volver a galería espacial','Back to spatial gallery'):L('Ver listado de proyectos','View project list');if(!list){layout();paint()}});
+ sp.addEventListener('click',e=>{if(ignoreClick)return;const d=e.target.closest('[data-d]');if(d)return turn(+d.dataset.d);if(e.target.closest('[data-enter]'))return openCase(featured[front()].id);const w=e.target.closest('.win');if(w){if(w.classList.contains('front'))openCase(featured[+w.dataset.i].id);else goTo(+w.dataset.i)}});
+ sp.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();turn(e.key==='ArrowRight'?1:-1)}});
+ sp.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)<Math.abs(e.deltaY)&&!e.shiftKey)return;e.preventDefault();target-=(e.deltaX||e.deltaY)*.15;clearTimeout(sp._t);sp._t=setTimeout(()=>{target=Math.round(target/STEP)*STEP;kick()},160);kick()},{passive:false});
+ sp.querySelector('.sp-stage').addEventListener('pointerdown',e=>{if(e.button!==0)return;drag={x:e.clientX,y:e.clientY,t:target,moved:false};ignoreClick=false});
+ addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)>8&&Math.abs(dx)>Math.abs(dy))drag.moved=true;if(drag.moved){target=drag.t+dx*.31;kick()}});
+ const finish=()=>{if(!drag)return;ignoreClick=drag.moved;target=Math.round(target/STEP)*STEP;kick();drag=null;setTimeout(()=>ignoreClick=false,120)};addEventListener('pointerup',finish);addEventListener('pointercancel',finish);
+ addEventListener('resize',()=>{layout();paint()});layout();paint();
+}
 
-  /* ---------- case study: product storytelling (spec tiles, scroll reveals, parallax visual) ---------- */
+
+/* ---------- case study: product storytelling (spec tiles, scroll reveals, parallax visual) ---------- */
   let caseIO = null, parallaxOn = false;
   function caseExtras() {}
   function caseExtras2(p) {
     const view = $('#case'), vis = view.querySelector('.cs-vis'), met = view.querySelector('.cs-metric'); view.style.setProperty('--a', PV.accent[p.id]);
-    if (vis && !vis.querySelector('.ill')) vis.insertAdjacentHTML('beforeend', '<span class="ill">Illustration · not a screenshot</span>');
+    
     const aw = EC.awards.find(a => a.project === p.id);
     const tiles = [
       [p.year, p.team],

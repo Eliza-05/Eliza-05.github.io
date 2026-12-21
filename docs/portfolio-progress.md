@@ -141,3 +141,22 @@ Internal tracking for the interactive case studies on branch `design/obsidian-vi
 - Contribution (from the work plan and the repository history): forecasting (task B), GANs (task D), the Pygame menu, screen template and shared interface system, the shared data loading, and the test structure. Routes (task A) and dynamic pricing (task C) are credited to her teammate; the plan, report and presentation to both.
 - Team (from the presentation and the README): Elizabeth Correa, Juan Sebastián Ortega.
 - Links: the public repository. Documents stay "available on request" until the owner approves publication.
+
+## Auditoría final (en pausa, 21 de diciembre de 2026)
+
+Hecho:
+- Portadas nuevas en la galería 3D, el listado y la tarjeta de UrbanStyle.
+- Reconocimientos con las seis ilustraciones nuevas.
+- Galería 3D: la tarjeta del frente vuelve a recibir clics y arrastres en las ocho posiciones (`tools/test-gallery.js`).
+- Datos centralizados: `index.html` carga `data.js`, `visuals.js`, `covers.js`, `lab.js`, `concept.js` y `extras.js` en lugar de copias en línea. El inicio ya no muestra la métrica antigua de DiNNo. Las páginas estáticas usan `tools/static-case.js` y no cambian.
+- Favicon añadido (antes había un 404).
+
+Pendiente:
+1. Perfil: formación culminada en Ingeniería de Sistemas (ES/EN), sin presentarla como estudiante; revisar línea de tiempo y descripción.
+2. Sección de competencias por categorías, enlazada a proyectos.
+3. Consistencia: ECIxpress con siete microservicios y un API Gateway (la tarjeta dice ocho servicios); ocho proyectos seleccionados frente a nueve casos; métricas, tecnologías y reconocimientos entre vistas.
+4. Funciones: botones del CV sin mensaje provisional; copiar correo solo con confirmación real; buscador que priorice los casos; idioma y tema persistentes también en páginas estáticas; enlaces directos y navegación atrás.
+5. Rendimiento y privacidad: medios duplicados, carga diferida, foto principal, historial del repositorio y publicación de este documento.
+6. QA completo e informe final.
+
+Decisiones pendientes de Elizabeth: enlace de la Beca (la noticia institucional no la nombra), PDF definitivos del CV, publicación de este documento.
