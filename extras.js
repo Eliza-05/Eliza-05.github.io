@@ -63,7 +63,7 @@
   function palette() {
     const box = $('#pal'), btn = $('#skb');
     const items = [];
-    [['Selected work', '#work'], ['Awards', '#awards'], ['Project library', '#library'], ['About', '#about'], ['Contact', '#contact']].forEach(([t, h]) => items.push({ g: 'Sections', t, s: '', go: () => { document.querySelector(h).scrollIntoView({ behavior: K.R ? 'auto' : 'smooth' }); } }));
+    [['Selected work', '#work'], ['Awards', '#awards'], ['Project library', '#library'], ['Technical skills', '#skills'], ['About', '#about'], ['Contact', '#contact']].forEach(([t, h]) => items.push({ g: 'Sections', t, s: '', go: () => { document.querySelector(h).scrollIntoView({ behavior: K.R ? 'auto' : 'smooth' }); } }));
     CASES.forEach(p => items.push({ g: 'Case studies', t: p.name, s: p.subtitle, kw: [p.card, p.stack.join(' '), p.tags.join(' '), p.badge || ''].join(' '), dot: PV.accent[p.id], go: () => openCase(p.id) }));
     EC.awards.forEach(a => items.push({ g: 'Awards', t: a.title, s: a.project && C.byId[a.project] ? C.byId[a.project].name : a.org, kw: a.org + ' ' + a.year, go: () => a.project ? openCase(a.project) : $('#awards').scrollIntoView({ behavior: K.R ? 'auto' : 'smooth' }) }));
     (EC.capabilities || []).forEach(c => { const ps = (c.projects || []).map(id => C.byId[id]).filter(Boolean); items.push({ g: 'Skills', t: c.name, s: c.tech.slice(0, 5).join(' · '), kw: c.text + ' ' + c.tech.join(' '), q: c.tech[0] && ps.length ? null : null, go: () => setQ(c.name), keep: true, rel: ps.map(p => p.id) }); });
@@ -73,14 +73,17 @@
 
     box.innerHTML = `<div class="pal-bk" data-x></div><div class="pal-p"><div class="pal-in"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="palq" type="text" placeholder="Search projects, skills, technologies, awards" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="pall" aria-autocomplete="list"><kbd data-x>esc</kbd></div><ul id="pall" role="listbox" aria-label="Results"></ul><p class="pal-ft"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>↵</kbd> open</span><span>A skill or technology shows the projects that use it</span></p></div>`;
     const q = $('#palq'), ul = $('#pall'); let sel = 0, shown = [], back = null;
+    /* Interactive case studies always come first; the other groups follow in this order. */
+    const GES = { 'Case studies': 'Casos de estudio', Skills: 'Competencias', Technologies: 'Tecnologías', Awards: 'Reconocimientos', Sections: 'Secciones', Library: 'Biblioteca' };
+    const RANK = ['Case studies', 'Skills', 'Technologies', 'Awards', 'Sections', 'Library'];
     const norm = s => (s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
     function setQ(v) { q.value = v; draw(); q.focus(); }
     function draw() {
       const w = norm(q.value).split(/\s+/).filter(Boolean);
-      shown = !w.length ? items.filter(i => i.g === 'Sections' || i.g === 'Case studies' || i.g === 'Awards')
-        : items.map(i => { const h = norm(i.t + ' ' + i.s + ' ' + (i.kw || '')); if (!w.every(x => h.includes(x))) return null; const sc = (norm(i.t).startsWith(w[0]) ? 0 : 1) + (i.g === 'Case studies' ? 0 : .5); return [sc, i]; }).filter(Boolean).sort((a, b) => a[0] - b[0]).map(x => x[1]).slice(0, 40);
+      shown = !w.length ? ['Case studies', 'Sections', 'Awards'].flatMap(g => items.filter(i => i.g === g))
+        : items.map(i => { const h = norm(i.t + ' ' + i.s + ' ' + (i.kw || '')); if (!w.every(x => h.includes(x))) return null; const sc = RANK.indexOf(i.g) * 10 + (norm(i.t).startsWith(w[0]) ? 0 : 1); return [sc, i]; }).filter(Boolean).sort((a, b) => Math.floor(a[0] / 10) - Math.floor(b[0] / 10) || a[0] - b[0]).map(x => x[1]).slice(0, 40);
       sel = 0; let g = '', h = '';
-      shown.forEach((i, k) => { if (i.g !== g) { g = i.g; h += `<li class="gh" role="presentation">${g}</li>`; } h += `<li role="option" id="po${k}" data-k="${k}" aria-selected="${k === 0}"><i style="${i.dot ? `background:${i.dot}` : ''}"></i><b>${esc(i.t)}</b><span>${esc(i.s)}</span></li>`; });
+      shown.forEach((i, k) => { if (i.g !== g) { g = i.g; h += `<li class="gh" role="presentation">${window.AURORA_ES ? (GES[g] || g) : g}</li>`; } h += `<li role="option" id="po${k}" data-k="${k}" aria-selected="${k === 0}"><i style="${i.dot ? `background:${i.dot}` : ''}"></i><b>${esc(i.t)}</b><span>${esc(i.s)}</span></li>`; });
       ul.innerHTML = h || `<li class="none">No results for “${esc(q.value)}”</li>`; mark();
     }
     function mark() { ul.querySelectorAll('[role=option]').forEach(li => li.setAttribute('aria-selected', String(+li.dataset.k === sel))); const cur = ul.querySelector(`[data-k="${sel}"]`); q.setAttribute('aria-activedescendant', cur ? cur.id : ''); cur && cur.scrollIntoView({ block: 'nearest' }); }

@@ -76,7 +76,12 @@
   /* simple in-view flag for CSS-driven reveals (content is visible without JS) */
   function inview(sel, cls = 'in') { const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && (e.target.classList.add(cls), io.unobserve(e.target))), { threshold: .15 }); document.querySelectorAll(sel).forEach(el => io.observe(el)); }
 
-  async function copyEmail(btn, msg) { try { await navigator.clipboard.writeText(EC.email); } catch (_) {} const o = btn.textContent; btn.textContent = msg || 'Email copied'; setTimeout(() => btn.textContent = o, 1600); }
+  /* Copies the email; resolves true only when the browser confirms the copy. */
+  async function copyText(text) {
+    try { if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(text); return true; } } catch (_) {}
+    try { const t = document.createElement('textarea'); t.value = text; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;opacity:0;pointer-events:none'; document.body.appendChild(t); t.select(); const ok = document.execCommand('copy'); t.remove(); return ok; } catch (_) { return false; }
+  }
+  async function copyEmail(btn, msg) { if (!(await copyText(EC.email))) { location.href = 'mailto:' + EC.email; return false; } const o = btn.textContent; btn.textContent = msg || 'Email copied'; setTimeout(() => btn.textContent = o, 1600); return true; }
 
-  window.C = { esc, home, byId, reduce, lens, avatar, caseHTML, cases, inview, copyEmail, awards: EC.awards };
+  window.C = { esc, home, byId, reduce, lens, avatar, caseHTML, cases, inview, copyEmail, copyText, awards: EC.awards };
 })();

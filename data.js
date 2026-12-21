@@ -14,6 +14,8 @@ window.EC = {
   context: "Systems Engineering · Artificial Intelligence · Based in Bogotá, Colombia",
   status: "Open to new opportunities",
   value: "I work across the whole life of a system: understanding the problem, shaping the requirements, designing the architecture, building and integrating services, and making sure it can be tested, secured and deployed. Most of my projects were built with teams, some of them interdisciplinary, and several were recognized in competitions and courses.",
+  /* Résumé PDFs: set the paths once the final files are approved; while null, every CV button stays hidden. */
+  cv: { es: null, en: null },
   email: "elizabethcorreasuarez@gmail.com",
   links: {
     linkedin: "https://www.linkedin.com/in/elizabeth-correa-s/",
