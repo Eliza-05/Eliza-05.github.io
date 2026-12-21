@@ -135,7 +135,7 @@ a{color:inherit}
 .li .ds{font-size:14px;line-height:1.45;color:var(--mut);flex:1}
 .li .ar{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600}
 .li.feat{background:linear-gradient(135deg,#1b1530,#3a1d4d 60%,#5b2a5d);color:#fff}
-.li.feat .tg{color:#f5c7ff}.li.feat .ds{color:rgba(255,255,255,.78)}
+.li .lcov{display:block;aspect-ratio:16/9;margin:-20px -20px 6px;border-radius:22px 22px 0 0;background:#0f0e0d 0% 50%/cover no-repeat}.li.feat .tg{color:#f5c7ff}.li.feat .ds{color:rgba(255,255,255,.78)}
 @media(max-width:980px){.lg{grid-template-columns:1fr 1fr}}
 @media(max-width:620px){.lg{grid-template-columns:minmax(0,1fr)}}
 
@@ -647,6 +647,9 @@ body{background:var(--bg);background-image:radial-gradient(ellipse at 7% 12%,var
 .scene-real.smarthome{background-image:url(assets/aurora/cover-smarthome.webp)}
 .scene-real.dinno{background-image:url(assets/aurora/cover-dinno.webp)}
 .scene-real.powershell{background-image:url(assets/aurora/cover-powershell.webp)}
+.scene-real.urbanstyle{background-image:url(assets/aurora/cover-urbanstyle.webp)}
+.scene-real.dinno{background-position:58% 50%}.scene-real.ecixpress{background-position:50% 50%}.scene-real.geoprioriza{background-position:62% 50%}.scene-real.logiflow{background-position:52% 50%}.scene-real.notihouse{background-position:52% 50%}.scene-real.powershell{background-position:66% 50%}.scene-real.securedeps{background-position:55% 50%}.scene-real.smarthome{background-position:58% 50%}.scene-real.urbanstyle{background-position:64% 50%}
+.pg .scene-real{background-position:50% 50%}.pg .scene-real.dinno,.pg .scene-real.logiflow,.pg .scene-real.securedeps,.pg .scene-real.smarthome,.pg .scene-real.urbanstyle{background-position:0% 50%}.pg .scene-real.geoprioriza{background-position:50% 8%}
 /* Aurora v6: cinematic artwork, accessible gallery and distinctions */
 .scene-real{position:absolute;inset:0;z-index:2;background-position:center;background-size:cover;background-repeat:no-repeat;transition:transform .65s cubic-bezier(.2,.8,.2,1);isolation:isolate}
 .pc:hover .scene-real,.win:hover .scene-real{transform:scale(1.035)}
@@ -1473,7 +1476,7 @@ window.LG={
     lf.innerHTML = [['all', 'All'], ...Object.entries(CAT)].map(([k, v], i) => `<button type="button" data-k="${k}" aria-pressed="${i === 0}">${v}</button>`).join('');
     lg.innerHTML = rows.map(r => {
       const href = r.id ? `work/${r.id}/` : GH + r.r, ext = r.id ? '' : ' target="_blank" rel="noopener"';
-      return `<a class="li${r.f ? ' feat' : ''}" data-c="${r.c}" href="${href}"${r.id ? ` data-open="${r.id}"` : ''}${ext}><span class="tg">${r.f ? 'Featured · ' : ''}${CAT[r.c]}</span><b>${esc(r.n)}</b><span class="ds">${esc(r.d)}</span><span class="ar">${r.id ? 'Read the case' : 'View on GitHub'} ${arrow}</span></a>`;
+      return `<a class="li${r.f ? ' feat' : ''}" data-c="${r.c}" href="${href}"${r.id ? ` data-open="${r.id}"` : ''}${ext}>${r.f && r.id ? `<span class="lcov" style="background-image:url(assets/aurora/cover-${r.id}.webp)" aria-hidden="true"></span>` : ''}<span class="tg">${r.f ? 'Featured · ' : ''}${CAT[r.c]}</span><b>${esc(r.n)}</b><span class="ds">${esc(r.d)}</span><span class="ar">${r.id ? 'Read the case' : 'View on GitHub'} ${arrow}</span></a>`;
     }).join('');
     lf.addEventListener('click', e => {
       const b = e.target.closest('button'); if (!b) return;
