@@ -8,7 +8,7 @@
 
   /* public repositories outside the case studies (same set as the GitHub profile library) */
   const LIB = [
-    { n: 'UrbanStyle', d: 'Four AI techniques inside one fashion retail app: routes, LSTM demand forecasting, dynamic pricing and GANs.', c: 'ai', r: 'urbanstyle-aida/tree/develop', f: true },
+    { n: 'UrbanStyle', d: 'Four AI techniques inside one fashion retail app: routes, LSTM demand forecasting, dynamic pricing and GANs.', c: 'ai', r: 'urbanstyle-aida', id: 'urbanstyle', f: true },
     { n: 'RAG assistant', d: 'Retrieval-augmented Q&A with LangChain, Gemini and Pinecone.', c: 'ai', r: 'ai-langchain-rag-pinecone' },
     { n: 'LLM chains lab', d: 'Composing LangChain chains with Google Gemini as the language model.', c: 'ai', r: 'langchain-llm-chain-lab' },
     { n: 'Text to embeddings', d: 'Text preprocessing for LLMs: tokenization, cleaning and embeddings.', c: 'ai', r: 'LLM-text-preprocessing-embeddings' },
@@ -36,7 +36,7 @@
   function init(ctx) {
     K = ctx;
     /* more case studies: the two that are not on the home grid */
-    const more = CASES.filter(p => !p.home);
+    const more = CASES.filter(p => !p.home && !p.library);
     $('#mcards').innerHTML = more.map((p, i) => `<a class="pc mc rv" style="--a:${PV.accent[p.id]};--d:${(i * .08).toFixed(2)}s" href="work/${p.id}/" data-case="${p.id}" data-tags="${p.tags.join(' ')}">${K.cover(p)}<div class="t"><h3 data-morph-title>${esc(p.name)}</h3><p>${esc(p.subtitle)}</p><span class="b">${esc(p.team)}</span><span class="go" aria-hidden="true">${arrow}</span></div></a>`).join('');
     $$('#mcards .pc, #more h3').forEach(el => { K.io.observe(el); if (el.classList.contains('pc')) K.tilt(el, 4); });
 

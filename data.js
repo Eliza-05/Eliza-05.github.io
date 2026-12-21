@@ -206,11 +206,18 @@ window.EC = {
 
     { id: "urbanstyle", name: "UrbanStyle", home: false, order: 9, library: true,
       subtitle: "Four AI techniques inside one fashion retail app",
-      card: "Customer routes, demand forecasting, dynamic pricing and image generation in one desktop app. My part: LSTM forecasting, GANs and the shared app structure.",
+      card: "Customer routes, demand forecasting, dynamic pricing and image generation in one desktop app, each measured against a baseline. My part: LSTM forecasting, GANs and the app that brings the four tasks together.",
       badge: null, year: "2026", team: "Team of 2", kind: "Team",
-      metric: { value: "90.9%", label: "cGAN images classified as the intended class", type: "Experimental" },
-      stack: ["Python", "PyTorch", "LSTM", "DCGAN", "cGAN"], tags: ["AI", "Library"],
-      links: [{ label: "Code", url: "https://github.com/Eliza-05/urbanstyle-aida/tree/develop" }] }
+      metric: { value: "90.9%", label: "of cGAN images are the requested garment", type: "Experimental" },
+      stack: ["Python", "PyTorch", "LSTM", "DCGAN", "cGAN", "Pygame"], tags: ["Machine learning", "Generative AI", "Desktop app"],
+      challenge: "A fashion store with four business problems: where customers get crowded, how much will sell next week, which price maximises revenue and how to create new promotional images. Everything had to start from real data and run in a single desktop app.",
+      solution: "Four tasks with four techniques (BFS and A*, LSTM, DQN and PPO, DCGAN and cGAN), each trained once and stored, and a Pygame app that only loads the models, so it opens on any CPU machine.",
+      features: ["Weekly demand forecast with an LSTM and three baselines", "DCGAN and conditional GAN with an auxiliary evaluation CNN", "Promotional poster with AI-generated garments", "Pygame menu and shared interface system", "112 automated tests"],
+      decisions: [["Time-based split", "Train, validation and test follow the calendar; the scaler only sees training data."], ["Report the tie", "The LSTM ties with simple averages because the series are almost noise."], ["Measure the GANs", "Class coverage, control, FID-CNN and nearest neighbour, not just a grid of images."]],
+      we: null,
+      i: "I was in charge of demand forecasting with an LSTM, promotional images with GANs and the Pygame application with its shared interface and tests. The routes and dynamic pricing tasks were my teammate's; the plan, report and presentation were joint work.",
+      results: "The LSTM reaches a test MAE of 3.40 units per week, clearly better than the naive forecast (4.79) and tied with the moving average and the historical mean. 90.9% of cGAN images are the requested garment, close to the 91.1% the evaluation CNN reaches on real images.",
+      links: [{ label: "Code", url: "https://github.com/Eliza-05/urbanstyle-aida" }] }
   ]
 };
 window.EC.home = window.EC.projects.filter(p => p.home).sort((a, b) => a.order - b.order);

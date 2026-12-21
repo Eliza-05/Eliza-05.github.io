@@ -11,7 +11,7 @@ const { EC, PV, COVER, C } = sandbox;
 
 const PAL = { geoprioriza: ['#102238', '#00A599', '#BED600', '#3DB7E4'], notihouse: ['#2A1416', '#C4223B', '#FF97A6', '#F0A860'], ecixpress: ['#2A1A0C', '#E7A93F', '#FFCC4D', '#E2725B'],
   securedeps: ['#141047', '#6B4EFF', '#3B6EFF', '#00A8C8'], logiflow: ['#080c14', '#00e5ff', '#ff6b35', '#a78bfa'], smarthome: ['#1e3a5f', '#c8a84b', '#2c5282', '#f5edd3'],
-  dinno: ['#10252B', '#F46935', '#FF8456', '#2B6F7C'], powershell: ['#0F2B23', '#2F8F80', '#6EC8BD', '#AAD69D'] };
+  dinno: ['#10252B', '#F46935', '#FF8456', '#2B6F7C'], powershell: ['#0F2B23', '#2F8F80', '#6EC8BD', '#AAD69D'], urbanstyle: ['#0F0E0D', '#FF5A36', '#FF7A5C', '#EFEBE4'] };
 const esc = C.esc;
 /* DiNNo keeps its own brand palette (petrol, orange, ivory) on its standalone page. */
 const DINNO_THEME = '<style>html:root,html:root[data-theme="dark"]{--bg:#0A222A;--bg2:#0E2F38;--ink:#FAF7F1;--mut:#A9BDC0;--card:#103B46;--line:rgba(169,189,192,.17);--acc:#FF8456;--surface:#103B46;--glass:rgba(16,59,70,.72);--border:rgba(169,189,192,.2);--glow:#F46935;--iri:linear-gradient(108deg,#12505A,#F46935,#F7A43B,#1C6A6E)}html:root[data-theme="light"]{--bg:#FAF7F1;--bg2:#F2EFE8;--ink:#10252B;--mut:#56656A;--card:#fff;--line:rgba(16,59,70,.13);--acc:#B83F14;--surface:#F2EFE8;--glass:rgba(255,255,255,.78);--border:rgba(16,59,70,.16);--glow:#F46935;--iri:linear-gradient(108deg,#103B46,#F46935,#F7A43B)}</style>';
@@ -26,7 +26,7 @@ function page(p, i) {
   const aw = EC.awards.find(a => a.project === p.id);
   const tiles = [[p.year, p.team], aw ? [aw.title.split(' · ')[0], aw.title.split(' · ')[1] || aw.org] : null, [String(p.stack.length), 'technologies · ' + p.stack.slice(0, 3).join(', ')]].filter(Boolean);
   const specs = `<div class="specs">${tiles.map(t => `<div class="spec"><b>${esc(t[0])}</b><span>${esc(t[1])}</span></div>`).join('')}</div>${(p.features || []).length ? `<div class="hl"><h2>Highlights</h2><ul>${p.features.map(f => `<li>${esc(f)}</li>`).join('')}</ul></div>` : ''}`;
-  if (['dinno', 'powershell', 'notihouse', 'geoprioriza', 'ecixpress', 'securedeps', 'logiflow', 'smarthome'].includes(p.id)) body = body.replace('<p class="cs-links">', `<p class="cs-links"><a href="../../#/case/${p.id}">Interactive case study</a> · `);
+  if (['dinno', 'powershell', 'notihouse', 'geoprioriza', 'ecixpress', 'securedeps', 'logiflow', 'smarthome', 'urbanstyle'].includes(p.id)) body = body.replace('<p class="cs-links">', `<p class="cs-links"><a href="../../#/case/${p.id}">Interactive case study</a> · `);
   body = body.replace(/(<div class="cs-metric">[\s\S]*?<\/div>)/, `$1${specs}`);
   const title = `${p.name} · Elizabeth Correa Suárez`, url = `${SITE}work/${p.id}/`;
   return `<!doctype html>

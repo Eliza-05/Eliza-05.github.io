@@ -24,9 +24,9 @@ Internal tracking for the interactive case studies on branch `design/obsidian-vi
 | GeoPrioriza | GeoPrioriza | yes | completed |
 | ECIxpress v2 | ECIXPRESS | yes | completed |
 | SecureDeps | SecureDeps | yes | completed |
-| LogiFlow | Logiflow | yes | pending |
-| SmartHome Valuator | SmartHomeValuator | yes | pending |
-| UrbanStyle | UrbanStyle | yes | pending |
+| LogiFlow | Logiflow | yes | completed |
+| SmartHome Valuator | SmartHomeValuator | yes | completed |
+| UrbanStyle | UrbanStyle | yes | completed |
 | Pollos El Cantor | none in the projects folder | no | needs owner input: the only related files found are business spreadsheets (expense audit, hours log) and a canvas image, which were not opened because they may hold private business data |
 
 ## DiNNo
@@ -128,3 +128,16 @@ Internal tracking for the interactive case studies on branch `design/obsidian-vi
 - Contribution (from the repository histories, where every commit is hers): data pipeline, models, B2B API and internal gateway, schema isolation, dashboard, Azure deployment, concurrency and stress tests. The problem statement, state of the art, reference architecture, paper and presentation are credited to the three team members.
 - Team (from the paper and the technical documentation): Elizabeth Correa, Juan Sebastián Ortega, Jeimy Alejandra Yaya.
 - Links: the public repository. The Azure dashboard and API did not respond when checked, so they are not linked. Documents stay "available on request" until the owner approves publication.
+
+## UrbanStyle
+
+- Status: completed.
+- Sources: the final presentation (17 slides), the public repository (README, technical notes per task, work plan, evaluation outputs and trained models) and the desktop application itself.
+- Implemented: STAR context with the four tasks and their techniques; 6-step walkthrough recorded from the real Pygame app with the trained models (routes and congestion, demand forecast, dynamic pricing, DCGAN, cGAN, promotional poster); full demo with chapters (menu plus the six clips, 78 s); one diagram of the application rebuilt from the repository structure and the architecture slide (data, training once per task, saved models, app screens) with selection, four flows, zoom and full screen; a forecast explorer with the real weekly series, the LSTM and the moving average, the test window, next week's forecast and the MAE/RMSE table per series and global; results per task; cGAN control per garment against the evaluation CNN on real images; limitations; engineering decisions; contribution by areas; documentation library; team; identity from the app theme (warm near-black, off-white, vermilion accent and DM Serif Display headlines, bundled with its OFL licence).
+- Media: the project had no demo video, so the clips were recorded from the application running with scripted input (no personal paths or data on screen). The only path shown is the repository-relative location where the poster is saved.
+- Changes to the existing portfolio data: the entry keeps its place in the project library, now with full case data and a "Read the case" link instead of a direct GitHub link; the metric label is clarified; the code link points to the repository root; the accent colour moves from pink to the app's vermilion.
+- Validations: the repository's 112 tests pass; diagram geometry check in ES-dark and EN-light; interaction test (node selection, flows, zoom, full screen and Escape, keyboard, walkthrough 6/6 clips, hotspots, demo chapters, documents with no empty actions, accessibility with no findings); no horizontal overflow at 390 and 768; no responses with status 400 or above; visual review on desktop (dark and light) and mobile; library card opens the case and the static page links to it.
+- Verified figures (repository outputs): LSTM test MAE 3.40 and RMSE 4.12 against naive 4.79, moving average 3.34 and historical mean 3.24 (bootstrap: tie with the averages, better than naive); per-series LSTM chosen with validation (MAE 3.83 against 3.97 shared, 80 configurations × 3 seeds); cGAN control 90.9% against 91.1% CNN accuracy on real images; DCGAN covers 10/10 classes (7.7% to 13.4% each); FID-CNN cGAN 10.4, DCGAN 47.9; A* same route length as BFS in all 2,976 pairs, expanding 23% to 55% of BFS nodes; DQN +11.9%, PPO +10.7%, oracle +12.4% over the best fixed price in 200 episodes; three products PPO +7.4% (ceiling +8.3%).
+- Contribution (from the work plan and the repository history): forecasting (task B), GANs (task D), the Pygame menu, screen template and shared interface system, the shared data loading, and the test structure. Routes (task A) and dynamic pricing (task C) are credited to her teammate; the plan, report and presentation to both.
+- Team (from the presentation and the README): Elizabeth Correa, Juan Sebastián Ortega.
+- Links: the public repository. Documents stay "available on request" until the owner approves publication.
