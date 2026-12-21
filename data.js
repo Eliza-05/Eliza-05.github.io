@@ -53,7 +53,7 @@ window.EC = {
     { id: "ai", name: "Artificial Intelligence & ML", text: "Predictive models, deep learning and LLMs, evaluated against honest baselines.", tech: ["XGBoost", "PyTorch", "TensorFlow", "LSTM", "GAN", "Gemini", "Ollama", "LangChain", "MCP", "AI Agents"], projects: ["smarthome", "powershell", "notihouse", "urbanstyle"] },
     { id: "data", name: "Data Analytics & Engineering", text: "ETL, feature engineering and visualization that turn data into a decision.", tech: ["pandas", "NumPy", "Streamlit", "Plotly", "SQL", "MySQL"], projects: ["geoprioriza", "smarthome"] },
     { id: "auto", name: "Intelligent Automation", text: "Workflows where rules, AI and people each do the part they are best at.", tech: ["n8n", "Webhooks", "Human-in-the-loop", "GitHub Actions"], projects: ["notihouse", "securedeps", "logiflow"] },
-    { id: "sec", name: "Security, Testing & Quality", text: "DevSecOps, threat modeling, security operations, automated tests and observability.", tech: ["Trivy", "Semgrep", "CodeQL", "Gitleaks", "CycloneDX", "Wazuh", "Sysmon", "MITRE ATT&CK", "Vitest", "JUnit", "k6", "SonarQube"], projects: ["securedeps", "logiflow", "dinno", "ecixpress"] }
+    { id: "sec", name: "Security, DevSecOps & Quality", text: "DevSecOps, threat modeling, security operations, automated tests and observability.", tech: ["Trivy", "Semgrep", "CodeQL", "Gitleaks", "CycloneDX", "Wazuh", "Sysmon", "MITRE ATT&CK", "Vitest", "JUnit", "k6", "SonarQube"], projects: ["securedeps", "logiflow", "dinno", "ecixpress"] }
   ],
 
   about: [

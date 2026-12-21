@@ -762,7 +762,7 @@ body{background:var(--bg);background-image:radial-gradient(ellipse at 7% 12%,var
 html:not([data-theme=dark]) .honor-stage{background:linear-gradient(160deg,color-mix(in srgb,var(--medal) 26%,#fff),color-mix(in srgb,var(--medal) 10%,#fff) 60%,color-mix(in srgb,var(--medal-edge) 16%,#fff))}
 @media(max-width:700px){.honor-visual,.honor-row .honor-visual{min-height:250px}.honor-stage{inset:4% 4% 2%}.honor-object{width:200px}.honor-feature .honor-visual{min-height:290px}.honor-feature .honor-object{width:240px}.honor-feature{min-height:0}}
 @media(prefers-reduced-motion:reduce){.honor-sheen,.honor-spark,.honor-art,.honor-stage{animation:none!important;transition:none!important}.honor-spark{opacity:.55}}
-</style></head>
+</style><link rel="stylesheet" href="expertise.css"></head>
 <body class="refract" data-title="Elizabeth Correa Suárez">
 <a class="skip" href="#work">Skip to work</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -826,6 +826,11 @@ html:not([data-theme=dark]) .honor-stage{background:linear-gradient(160deg,color
   <section class="sec" id="about"><div class="wrapc ab">
     <div class="me rv"><div class="face"><picture><img data-portrait-copy alt="" width="960" height="1280" loading="lazy"></picture></div><h2>About me.</h2><p class="lang" id="lang"></p></div>
     <div><div class="txt rv" id="abt"></div><ol class="tline" id="tl"></ol><p class="beyond" id="bey"></p><div class="chips" id="bt"></div></div>
+  </div></section>
+
+  <section class="sec" id="skills" aria-labelledby="skills-title"><div class="wrapc">
+    <div class="sh rv" id="skills-head"><h2 id="skills-title">Technical<br>skills.</h2></div>
+    <div class="skills" id="skills-grid"></div>
   </div></section>
 
   <section class="ct" id="contact"><div class="wrapc">
@@ -926,7 +931,7 @@ return `<svg class="cvr v4cover" viewBox="0 0 800 600" preserveAspectRatio="xMid
 })();
 
 </script>
-<script src="lab.js"></script><script src="concept.js"></script><script src="extras.js"></script>
+<script src="lab.js"></script><script src="concept.js"></script><script src="extras.js"></script><script src="expertise.js"></script>
 <script>
 (function(){
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
