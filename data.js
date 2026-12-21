@@ -29,7 +29,7 @@ window.EC = {
     support: "Conectando software, IA, datos y automatización para construir soluciones de ingeniería frente a desafíos reales.",
     context: "Ingeniería de Sistemas · Inteligencia Artificial · Bogotá, Colombia",
     status: "Abierta a nuevas oportunidades",
-    about0: "Con formación académica en Ingeniería de Sistemas en la Escuela Colombiana de Ingeniería Julio Garavito, integro ingeniería de software, inteligencia artificial, datos y automatización para construir soluciones tecnológicas innovadoras. En 2026 recibí la Beca de Excelencia Académica.",
+    about0: "Culminé mi formación académica en Ingeniería de Sistemas en la Escuela Colombiana de Ingeniería Julio Garavito. Integro ingeniería de software, inteligencia artificial, datos y automatización para construir soluciones tecnológicas innovadoras. En 2026 recibí la Beca de Excelencia Académica.",
     nav: { work: "Proyectos", awards: "Reconocimientos", expertise: "Capacidades", about: "Sobre mí", contact: "Contacto", resume: "Hoja de vida" }
   },
   nav: { work: "Work", awards: "Awards", expertise: "Expertise", about: "About", contact: "Contact", resume: "Resume" },
@@ -57,7 +57,7 @@ window.EC = {
   ],
 
   about: [
-    "With an academic background in Systems Engineering from Escuela Colombiana de Ingeniería Julio Garavito, I bring together software engineering, artificial intelligence, data and automation to build innovative technology solutions. In 2026 I received the Academic Excellence Scholarship.",
+    "I completed my academic training in Systems Engineering at Escuela Colombiana de Ingeniería Julio Garavito. I bring together software engineering, artificial intelligence, data and automation to build innovative technology solutions. In 2026 I received the Academic Excellence Scholarship.",
     "I'm drawn to problems where software has to understand something about the real world: a pipeline that needs protection, a table that must be free right now, a bill that just arrived by email. That is why my work moves between software architecture, AI, data and automation, and why most of it has been built with teams, sometimes with people from other disciplines.",
     "I care about what happens after the demo: how a system behaves under load, how it holds up against threats, and whether a model is as reliable as it sounds."
   ],
@@ -65,8 +65,8 @@ window.EC = {
   beyond: "Outside of engineering, I keep an active routine. Football, the gym and sport in general are a regular part of my week.",
   beyondTags: ["Football", "Gym", "Active lifestyle"],
   timeline: [
-    { when: "2022", what: "Started Systems Engineering at Escuela Colombiana de Ingeniería" },
-    { when: "2026", what: "Eight team and individual projects; four course recognitions" },
+    { when: "2022–2026", what: "Completed academic training in Systems Engineering at Escuela Colombiana de Ingeniería Julio Garavito" },
+    { when: "2026", what: "Nine interactive case studies of team and individual projects; four course recognitions" },
     { when: "2026", what: "Academic Excellence Scholarship" },
     { when: "Oct 2026", what: "3rd place at Solucionatón 10X with GeoPrioriza" }
   ],
@@ -110,7 +110,7 @@ window.EC = {
       subtitle: "Engineering seamless campus commerce.",
       card: "An event-driven platform of an API gateway and seven microservices that lets the university community pre-order, pay digitally and pick up with a QR code.",
       badge: "Winning Project · Software Development", year: "2026", team: "Team project", kind: "Team",
-      metric: { value: "8", label: "event-driven services", type: "Team" },
+      metric: { value: "7", label: "event-driven microservices behind an API Gateway", type: "Team" },
       stack: ["React", "TypeScript", "NestJS", "PostgreSQL", "Redis", "Azure Service Bus", "Firebase", "Azure"],
       tags: ["Distributed", "Cloud", "Full stack"],
       services: ["Gateway", "Identity", "Products", "Orders", "Financial", "Fulfillment", "Notifications", "Reporting"],
