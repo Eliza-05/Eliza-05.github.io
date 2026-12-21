@@ -34,7 +34,7 @@ html.ck-gp #case .cs-vis.ck-hero{--hero-pos:50% 30%}
 .gp-corr figcaption{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:#93A7BA;font-weight:700}
 .gp-corr-bar{margin-top:16px;display:flex;gap:3px;height:64px}
 .gp-corr-bar span{flex:var(--w) 1 0;min-width:0;border-radius:8px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px}
-.gp-corr-bar b{font-size:13px}.gp-corr-bar small{font-size:11px;opacity:.85}
+.gp-corr-bar b{font-size:13px}.gp-corr-bar small{font-size:11px;opacity:.85}.gp-corr-bar .p5 small{opacity:1}
 .gp-corr-leg{margin:16px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px 16px}
 .gp-corr-leg li{display:flex;align-items:center;gap:8px;font-size:13.5px}
 .gp-corr-leg li .gp-p{box-shadow:0 0 0 2px #FFF}

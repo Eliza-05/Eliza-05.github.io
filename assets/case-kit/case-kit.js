@@ -474,7 +474,7 @@
         if (!html.classList.contains('case-open')) return;
         let active = 0; secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top < innerHeight * .35) active = i; });
         if (active !== lastActive) { lastActive = active; btns.forEach((b, i) => b.setAttribute('aria-current', String(i === active))); const b = btns[active], c = b && b.parentElement; if (c && c.scrollWidth > c.clientWidth) c.scrollTo({ left: b.offsetLeft - c.clientWidth / 2 + b.offsetWidth / 2, behavior: R() ? 'auto' : 'smooth' }); }
-        if (!R()) for (const el of reveals) { const r = el.getBoundingClientRect(); if (r.top > innerHeight * 1.2 || r.bottom < -50) continue; const pr = Math.max(0, Math.min(1, (innerHeight * .96 - r.top) / (innerHeight * .28))), x = pr * pr * (3 - 2 * pr); el.style.setProperty('--cm-o', (.12 + .88 * x).toFixed(3)); el.style.setProperty('--cm-y', ((1 - x) * 26).toFixed(1) + 'px'); }
+        if (!R()) for (const el of reveals) { const r = el.getBoundingClientRect(); if (r.top > innerHeight * 1.2 || r.bottom < -50) continue; const pr = Math.max(0, Math.min(1, r.top < innerHeight && innerHeight + scrollY >= document.documentElement.scrollHeight - 4 ? 1 : (innerHeight * .96 - r.top) / (innerHeight * .28))), x = pr * pr * (3 - 2 * pr); el.style.setProperty('--cm-o', (.12 + .88 * x).toFixed(3)); el.style.setProperty('--cm-y', ((1 - x) * 26).toFixed(1) + 'px'); }
         else reveals.forEach(el => { el.style.removeProperty('--cm-o'); el.style.removeProperty('--cm-y'); });
         if (walkScroll) walkScroll();
       }
