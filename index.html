@@ -655,7 +655,7 @@ body{background:var(--bg);background-image:radial-gradient(ellipse at 7% 12%,var
 .pc:hover .scene-real,.win:hover .scene-real{transform:scale(1.035)}
 .cs-vis{position:relative}.cs-vis .scene-real{background-size:cover}
 #work .sp-inline{height:auto;min-height:0;max-height:none;display:flex;flex-direction:column}
-.sp-inline .sp-stage{flex:none;height:clamp(300px,38vw,435px);min-height:0;overflow:hidden;isolation:isolate}
+.sp-inline .sp-stage{flex:none;height:clamp(300px,38vw,435px);min-height:0;overflow:hidden;isolation:isolate;touch-action:pan-y}
 .sp-inline .sp-ring{width:min(44vw,445px);aspect-ratio:2/1.13}
 .sp-inline .win .wt{display:none}.sp-inline .win .v{inset:0;height:100%;width:100%;border-radius:inherit}.sp-inline .win{border-radius:20px}
 .sp-footer{position:relative;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:18px;padding:19px 25px 23px;border-top:1px solid #ffffff25;background:#1d152bd9;backdrop-filter:blur(22px)}
@@ -1577,7 +1577,7 @@ window.LG={
  const ring=$('#spr'),wins=[...ring.children];let ang=0,target=0,raf=0,drag=null,ignoreClick=false;
  const front=()=>((Math.round(-target/STEP)%N)+N)%N;
  function layout(){const w=wins[0].offsetWidth||300;sp.style.setProperty('--R',Math.round(w/2/Math.tan(Math.PI/N)*1.18)+'px')}
- function paint(){ring.style.transform=`translateZ(calc(var(--R) * -1)) rotateY(${ang}deg)`;wins.forEach((w,i)=>{const a=((i*STEP+ang)%360+540)%360-180;const f=Math.cos(a*Math.PI/180);w.style.setProperty('--lit',(.42+.58*Math.max(0,f)).toFixed(3));w.style.setProperty('--sx',(50-a/1.8).toFixed(1)+'%');w.classList.toggle('front',Math.abs(a)<STEP/2);w.tabIndex=Math.abs(a)<STEP/2?0:-1});const p=featured[front()];$('#spn').textContent=`${String(front()+1).padStart(2,'0')} / ${String(N).padStart(2,'0')}`;$('#spname').textContent=p.name;$('#spdesc').textContent=p.subtitle}
+ function paint(){wins.forEach((w,i)=>{const a=((i*STEP+ang)%360+540)%360-180;w.style.transform=`translateZ(calc(var(--R) * -1)) rotateY(${a.toFixed(3)}deg) translateZ(var(--R))`;const f=Math.cos(a*Math.PI/180);w.style.setProperty('--lit',(.42+.58*Math.max(0,f)).toFixed(3));w.style.setProperty('--sx',(50-a/1.8).toFixed(1)+'%');w.classList.toggle('front',Math.abs(a)<STEP/2);w.tabIndex=Math.abs(a)<STEP/2?0:-1});const p=featured[front()];$('#spn').textContent=`${String(front()+1).padStart(2,'0')} / ${String(N).padStart(2,'0')}`;$('#spname').textContent=p.name;$('#spdesc').textContent=p.subtitle}
  function loop(){ang+=(target-ang)*(K.R?1:.13);paint();if(Math.abs(target-ang)>.06)raf=requestAnimationFrame(loop);else{ang=target;paint();raf=0}}
  const kick=()=>{if(!raf)raf=requestAnimationFrame(loop)},turn=d=>{target=Math.round(target/STEP-d)*STEP;kick()},goTo=i=>{let d=i-front();if(d>N/2)d-=N;if(d<-N/2)d+=N;turn(d)};
  toggle.addEventListener('click',()=>{const list=work.classList.toggle('list-mode');toggle.setAttribute('aria-expanded',String(list));toggle.textContent=list?L('Volver a galería espacial','Back to spatial gallery'):L('Ver listado de proyectos','View project list');if(!list){layout();paint()}});
