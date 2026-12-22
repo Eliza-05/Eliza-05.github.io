@@ -6,7 +6,7 @@ window.LF_DOCS = {
     { id: 'pres', es: 'Presentación', en: 'Presentation' }
   ],
   items: [
-    { id: 'article', category: 'paper', format: 'PDF', pages: 5, url: null,
+    { id: 'article', category: 'paper', format: 'PDF', pages: 5, url: 'https://drive.google.com/file/d/1CXWukHHsA66BcT77DzEsY_yu596NS1u-/view',
       es: ['Plataforma distribuida para ruteo dinámico de flotas', 'Artículo en formato IEEE: metodología, arquitectura, decisiones, atributos de calidad medidos en producción y limitaciones.'],
       en: ['A distributed platform for dynamic fleet routing', 'IEEE-format paper: method, architecture, decisions, quality attributes measured in production and limitations.'] },
     { id: 'arch', category: 'tech', format: 'PDF', pages: 40, url: null,
@@ -18,7 +18,7 @@ window.LF_DOCS = {
     { id: 'runbook', category: 'tech', format: 'MD', pages: null, url: null,
       es: ['Runbook de la demo del backend', 'Pasos reproducibles para disparar un evento de tráfico en producción y verificar logs y rutas en Redis.'],
       en: ['Backend demo runbook', 'Reproducible steps to trigger a traffic event in production and check the logs and routes in Redis.'] },
-    { id: 'pitch', category: 'pres', format: 'PPTX', pages: 18, url: null,
+    { id: 'pitch', category: 'pres', format: 'PDF', pages: 18, url: 'https://drive.google.com/file/d/1PIgmSmG9YW1CCq-1kZk9J5vbSAjPAgMY/view',
       es: ['Presentación del proyecto', 'Problema, solución, despliegue, flujo del evento a la ruta, decisiones, demo y atributos de calidad.'],
       en: ['Project presentation', 'Problem, solution, deployment, event-to-route flow, decisions, demo and quality attributes.'] }
   ]

@@ -18,7 +18,7 @@ window.SD_DOCS = {
     { id: 'threat', category: 'tech', format: 'SVG', pages: null, url: null,
       es: ['Modelo de amenazas del pipeline', 'Fronteras de confianza entre runner, plataforma GitHub y sistemas externos, con seis amenazas y su estado de mitigación.'],
       en: ['Pipeline threat model', 'Trust boundaries between the runner, the GitHub platform and external systems, with six threats and their mitigation status.'] },
-    { id: 'pitch', category: 'pres', format: 'PPTX', pages: 22, url: null,
+    { id: 'pitch', category: 'pres', format: 'PDF', pages: 22, url: 'https://drive.google.com/file/d/1cBB4TtReEf7ffJbSYq9xBBW5um4dlyrh/view',
       es: ['Presentación del proyecto', 'Problema, arquitectura, stack, evidencia de impacto, controles OWASP, defensa en profundidad y demo.'],
       en: ['Project presentation', 'Problem, architecture, stack, impact evidence, OWASP controls, defence in depth and demo.'] }
   ]
