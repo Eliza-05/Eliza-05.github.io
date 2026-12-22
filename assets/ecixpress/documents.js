@@ -30,8 +30,8 @@ window.EX_DOCS = {
     { id: 'techpres', category: 'pres', format: 'PDF', pages: 15, url: 'https://drive.google.com/file/d/1iVt1h_aQ0qT-uJN0Nlb2I8Y7zCYY1ccb/view',
       es: ['Presentación técnica', 'Presentación técnica del equipo sobre la plataforma.'],
       en: ['Technical presentation', 'The team’s technical presentation of the platform.'] },
-    { id: 'pitch', category: 'pres', format: 'PPTX', pages: 27, url: null,
-      es: ['Presentación final', 'Problema, solución, identidad visual, demo en vivo y modelo de negocio.'],
-      en: ['Final presentation', 'Problem, solution, visual identity, live demo and business model.'] }
+    { id: 'pitch', category: 'pres', format: 'PDF', pages: 16, url: 'https://drive.google.com/file/d/1sJCKH8ldK6MlNX8F8IkwAMHqhjd05zul/view',
+      es: ['Presentación final', 'Presentación final del equipo sobre el problema, la solución y el producto.'],
+      en: ['Final presentation', 'The team’s final presentation of the problem, the solution and the product.'] }
   ]
 };
