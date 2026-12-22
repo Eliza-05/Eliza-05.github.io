@@ -411,17 +411,18 @@
     const dlUrl = u => { const m = /drive\.google\.com\/file\/d\/([^/]+)/.exec(u || ''); return m ? `https://drive.google.com/uc?export=download&id=${m[1]}` : u; };
     K.docs = (DOCS) => {
       const safeUrl = u => typeof u === 'string' && (/^https:\/\//.test(u) || u.indexOf(BASE + 'docs/') === 0) ? u : null;
-      const any = DOCS.items.some(d => safeUrl(d.url));
+      /* Only public documents are listed; a project without any hides its whole documents chapter. */
+      const pub = DOCS.items.filter(d => safeUrl(d.url));
+      if (!pub.length) { inits.push(root => { const s = root.querySelector('#case-docs'); if (s) s.remove(); root.querySelectorAll('[data-ck-chapter="docs"]').forEach(b => b.remove()); document.querySelectorAll('[data-ck-chapter="docs"]').forEach(b => b.remove()); }); return ''; }
       inits.push(root => initDocs(root, DOCS, safeUrl));
       return `<div class="ck-lib ck-wide">${DOCS.categories.map(cat => {
-        const items = DOCS.items.filter(d => d.category === cat.id); if (!items.length) return '';
+        const items = pub.filter(d => d.category === cat.id); if (!items.length) return '';
         return `<div class="ck-lib-cat ck-reveal"><h3>${es ? cat.es : cat.en}<span>${items.length}</span></h3><div class="ck-lib-grid">${items.map(d => {
           const [t, desc] = es ? d.es : d.en, u = safeUrl(d.url);
           const meta = [d.format, d.pages ? `${d.pages} ${d.format === 'PPTX' ? L('diapositivas', 'slides') : L('páginas', 'pages')}` : null].filter(Boolean).join(' · ');
-          return `<article class="ck-doc${u ? '' : ' is-pending'}"><div class="ck-doc-cover">${svgIcon(fmtIcon(d.format))}<span>${d.format}</span></div><div class="ck-doc-body"><h4>${esc(t)}</h4><p>${esc(desc)}</p><div class="ck-doc-foot"><small>${meta}</small>${u ? `<div class="ck-doc-act"><button type="button" class="ck-btn" data-doc-view="${esc(d.id)}">${svgIcon('eye')}${L('Ver', 'View')}</button><a class="ck-btn" href="${esc(dlUrl(u))}" target="_blank" rel="noopener noreferrer" download>${svgIcon('download')}${L('Descargar', 'Download')}</a></div>` : `<span class="ck-doc-req">${L('Disponible bajo solicitud', 'Available on request')}</span>`}</div></div></article>`;
+          return `<article class="ck-doc"><div class="ck-doc-cover">${svgIcon(fmtIcon(d.format))}<span>${d.format}</span></div><div class="ck-doc-body"><h4>${esc(t)}</h4><p>${esc(desc)}</p><div class="ck-doc-foot"><small>${meta}</small><div class="ck-doc-act"><button type="button" class="ck-btn" data-doc-view="${esc(d.id)}">${svgIcon('eye')}${L('Ver', 'View')}</button><a class="ck-btn" href="${esc(dlUrl(u))}" target="_blank" rel="noopener noreferrer" download>${svgIcon('download')}${L('Descargar', 'Download')}</a></div></div></div></article>`;
         }).join('')}</div></div>`;
       }).join('')}</div>
- ${any ? '' : `<p class="ck-lib-note ck-reveal">${L('Los documentos completos están disponibles para procesos de selección y revisiones técnicas. Puedes solicitarlos a través del formulario de contacto.', 'The full documents are available for hiring processes and technical reviews. You can request them through the contact section.')} <a class="ck-btn" href="#contact" data-ck-contact>${L('Ir a contacto', 'Go to contact')}</a></p>`}
  <dialog class="ck-viewer" aria-labelledby="ck-viewer-t"><div class="ck-viewer-bar"><b id="ck-viewer-t"></b><a class="ck-btn" target="_blank" rel="noopener noreferrer">${svgIcon('external')}${L('Abrir en una pestaña', 'Open in a new tab')}</a><button type="button" class="ck-icon" data-viewer-close aria-label="${L('Cerrar', 'Close')}">${svgIcon('close')}</button></div><iframe title="" loading="lazy"></iframe></dialog>`;
     };
     function initDocs(root, DOCS, safeUrl) {

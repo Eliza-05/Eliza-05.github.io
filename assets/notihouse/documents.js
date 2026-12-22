@@ -1,4 +1,4 @@
-/* NotiHouse-Pal document library. A url of null shows "Available on request" until the owner approves publication. */
+/* NotiHouse-Pal document library. Only items with a public url are shown on the site. */
 window.NH_DOCS = {
   categories: [
     { id: 'design', es: 'Diseño del proceso y del agente', en: 'Process and agent design' },

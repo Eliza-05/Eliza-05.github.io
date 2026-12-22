@@ -1,4 +1,4 @@
-/* SmartHome Valuator document library. A url of null shows "Available on request" until the owner approves publication. */
+/* SmartHome Valuator document library. Only items with a public url are shown on the site. */
 window.SH_DOCS = {
   categories: [
     { id: 'paper', es: 'Artículo', en: 'Paper' },

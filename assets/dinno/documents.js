@@ -5,15 +5,15 @@
    "Anyone with the link" share URL or a file inside assets/dinno/docs/).
    Google Drive links are opened in the integrated viewer through /preview.
 
-   While `url` is null the card is shown without view or download actions,
-   so the public site never exposes broken buttons or placeholder links.
+   Only documents with a public `url` are shown; the rest are left out of
+   the site, so it never exposes broken buttons or placeholder links.
    Review each original before publishing: some contain team members'
    personal data or internal details. */
 window.DINNO_DOCS = {
   categories: [
+    { id: 'product', es: 'Producto y estrategia', en: 'Product and strategy' },
     { id: 'analysis', es: 'Análisis y diseño', en: 'Analysis and design' },
-    { id: 'architecture', es: 'Arquitectura e ingeniería', en: 'Architecture and engineering' },
-    { id: 'product', es: 'Producto y estrategia', en: 'Product and strategy' }
+    { id: 'architecture', es: 'Arquitectura e ingeniería', en: 'Architecture and engineering' }
   ],
   items: [
     { id: 'requirements', category: 'analysis', format: 'PDF', pages: 63, url: 'https://drive.google.com/file/d/16mVFFOM4YAzpO2W2M2eRURpeJqC4Ht97/view',
@@ -40,7 +40,7 @@ window.DINNO_DOCS = {
     { id: 'erd', category: 'architecture', format: 'PNG', pages: null, url: null,
       es: ['Modelo entidad-relación', 'Diez entidades con claves, restricciones y cardinalidades.'],
       en: ['Entity-relationship model', 'Ten entities with keys, constraints and cardinalities.'] },
-    { id: 'technical-defense', category: 'product', format: 'PPTX', pages: 15, url: null,
+    { id: 'technical-defense', category: 'product', format: 'PDF', pages: 13, url: 'https://drive.google.com/file/d/1crXC2je0ooix4p_e2nR6J52sDXevzLg_/view',
       es: ['Sustentación técnica', 'Presentación de la solución, la arquitectura y las decisiones de ingeniería.'],
       en: ['Technical presentation', 'Presentation of the solution, the architecture and the engineering decisions.'] },
     { id: 'pitch', category: 'product', format: 'PPTX', pages: 15, url: null,

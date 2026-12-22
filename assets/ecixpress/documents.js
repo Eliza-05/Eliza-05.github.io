@@ -1,4 +1,4 @@
-/* ECIxpress v2 document library. A url of null shows "Available on request" until the owner approves publication. */
+/* ECIxpress v2 document library. Only items with a public url are shown on the site. */
 window.EX_DOCS = {
   categories: [
     { id: 'prod', es: 'Producto', en: 'Product' },

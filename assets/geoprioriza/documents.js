@@ -1,4 +1,4 @@
-/* GeoPrioriza document library. A url of null shows "Available on request" until the owner approves publication. */
+/* GeoPrioriza document library. Only items with a public url are shown on the site. */
 window.GP_DOCS = {
   categories: [
     { id: 'pres', es: 'Presentación', en: 'Presentation' }

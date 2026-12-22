@@ -1,4 +1,4 @@
-/* UrbanStyle document library. A url of null shows "Available on request" until the owner approves publication. */
+/* UrbanStyle document library. Only items with a public url are shown on the site. */
 window.US_DOCS = {
   categories: [
     { id: 'pres', es: 'Presentación', en: 'Presentation' },
