@@ -18,7 +18,7 @@ window.LF_DOCS = {
     { id: 'runbook', category: 'tech', format: 'MD', pages: null, url: null,
       es: ['Runbook de la demo del backend', 'Pasos reproducibles para disparar un evento de tráfico en producción y verificar logs y rutas en Redis.'],
       en: ['Backend demo runbook', 'Reproducible steps to trigger a traffic event in production and check the logs and routes in Redis.'] },
-    { id: 'pitch', category: 'pres', format: 'PDF', pages: 18, url: 'https://drive.google.com/file/d/1PIgmSmG9YW1CCq-1kZk9J5vbSAjPAgMY/view',
+    { id: 'pitch', category: 'pres', format: 'PDF', pages: 15, url: 'https://drive.google.com/file/d/1q9ayPYh438f8kQFYKmhzZkN-ufQGw-jb/view',
       es: ['Presentación del proyecto', 'Problema, solución, despliegue, flujo del evento a la ruta, decisiones, demo y atributos de calidad.'],
       en: ['Project presentation', 'Problem, solution, deployment, event-to-route flow, decisions, demo and quality attributes.'] }
   ]
