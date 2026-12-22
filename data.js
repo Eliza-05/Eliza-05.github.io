@@ -14,8 +14,8 @@ window.EC = {
   context: "Systems Engineering · Artificial Intelligence · Based in Bogotá, Colombia",
   status: "Open to new opportunities",
   value: "I work across the whole life of a system: understanding the problem, shaping the requirements, designing the architecture, building and integrating services, and making sure it can be tested, secured and deployed. Most of my projects were built with teams, some of them interdisciplinary, and several were recognized in competitions and courses.",
-  /* Résumé PDFs: set the paths once the final files are approved; while null, every CV button stays hidden. */
-  cv: { es: null, en: null },
+  /* Résumé PDFs. Only the Spanish CV exists; the English site links it and says so. With no path at all, every CV button stays hidden. */
+  cv: { es: "cv/Elizabeth-Correa-CV-ES.pdf", en: null },
   email: "elizabethcorreasuarez@gmail.com",
   links: {
     linkedin: "https://www.linkedin.com/in/elizabeth-correa-s/",
@@ -31,7 +31,7 @@ window.EC = {
     support: "Conectando software, IA, datos y automatización para construir soluciones de ingeniería frente a desafíos reales.",
     context: "Ingeniería de Sistemas · Inteligencia Artificial · Bogotá, Colombia",
     status: "Abierta a nuevas oportunidades",
-    about0: "Culminé mi formación académica en Ingeniería de Sistemas en la Escuela Colombiana de Ingeniería Julio Garavito. Integro ingeniería de software, inteligencia artificial, datos y automatización para construir soluciones tecnológicas innovadoras. En 2026 recibí la Beca de Excelencia Académica.",
+    about0: "Soy egresada de Ingeniería de Sistemas de la Universidad Escuela Colombiana de Ingeniería Julio Garavito. Integro ingeniería de software, inteligencia artificial, datos y automatización para construir soluciones tecnológicas innovadoras. En 2026 recibí la Beca de Excelencia Académica.",
     nav: { work: "Proyectos", awards: "Reconocimientos", expertise: "Capacidades", about: "Sobre mí", contact: "Contacto", resume: "Hoja de vida" }
   },
   nav: { work: "Work", awards: "Awards", expertise: "Expertise", about: "About", contact: "Contact", resume: "Resume" },
@@ -59,7 +59,7 @@ window.EC = {
   ],
 
   about: [
-    "I completed my academic training in Systems Engineering at Escuela Colombiana de Ingeniería Julio Garavito. I bring together software engineering, artificial intelligence, data and automation to build innovative technology solutions. In 2026 I received the Academic Excellence Scholarship.",
+    "I am a Systems Engineering Graduate from Universidad Escuela Colombiana de Ingeniería Julio Garavito. I bring together software engineering, artificial intelligence, data and automation to build innovative technology solutions. In 2026 I received the Academic Excellence Scholarship.",
     "I'm drawn to problems where software has to understand something about the real world: a pipeline that needs protection, a table that must be free right now, a bill that just arrived by email. That is why my work moves between software architecture, AI, data and automation, and why most of it has been built with teams, sometimes with people from other disciplines.",
     "I care about what happens after the demo: how a system behaves under load, how it holds up against threats, and whether a model is as reliable as it sounds."
   ],
@@ -67,7 +67,7 @@ window.EC = {
   beyond: "Outside of engineering, I keep an active routine. Football, the gym and sport in general are a regular part of my week.",
   beyondTags: ["Football", "Gym", "Active lifestyle"],
   timeline: [
-    { when: "2022–2026", what: "Completed academic training in Systems Engineering at Escuela Colombiana de Ingeniería Julio Garavito" },
+    { when: "2022–2026", what: "Systems Engineering Graduate, Universidad Escuela Colombiana de Ingeniería Julio Garavito" },
     { when: "2026", what: "Nine interactive case studies of team and individual projects; four course recognitions" },
     { when: "2026", what: "Academic Excellence Scholarship" },
     { when: "Oct 2026", what: "3rd place at Solucionatón 10X with GeoPrioriza" }
@@ -89,7 +89,7 @@ window.EC = {
       we: "We worked as an interdisciplinary team of four from Systems, Industrial and Civil Engineering. Each discipline brought its own lens, and together we shaped the prioritization rules and the business case.",
       i: "I built the software prototype: the analysis engine, the budget decision desk, the interactive corridor, the technical inspector, the 3D lab and the reports, with 248 automated tests.",
       results: "3rd place among 28 teams. A working prototype that turns the challenge into a guided flow: from data, to priorities, to a funded plan with its justification.",
-      note: "Academic concept with fictitious data. Not an official Promigas system. Code and demo are not linked while the map authorization is pending.",
+      note: "Competition prototype with fictitious data. Not an official Promigas system. Code and demo are not linked while the map authorization is pending.",
       links: [{ label: "Institutional news", url: "https://www.escuelaing.edu.co/es/noticias/estudiantes-de-la-escuela-obtuvieron-el-tercer-lugar-en-solucionaton-10x-de-connect-bogota/" }] },
 
     { id: "notihouse", name: "NotiHouse-Pal", home: true, order: 2,

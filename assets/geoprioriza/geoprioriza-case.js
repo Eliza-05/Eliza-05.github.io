@@ -4,7 +4,7 @@
   const BASE = 'assets/geoprioriza/';
   window.CaseSpecs = window.CaseSpecs || {};
 
-  /* Academic six-segment corridor, exactly as the analysis engine computes it (COP, integers). */
+  /* Demonstration six-segment corridor, exactly as the analysis engine computes it (COP, integers). */
   const SEG = [
     { id: 'T01', len: 350, rain: 'r', geo: 'r', p: 1, cost: 55246100 },
     { id: 'T02', len: 500, rain: 'y', geo: 'r', p: 2, cost: 59033000 },
@@ -56,7 +56,7 @@
    <figcaption>${L('Corredor de análisis', 'Analysis corridor')} · 2.930 m</figcaption>
    <div class="gp-corr-bar">${SEG.map(s => `<span class="p${s.p}" style="--w:${s.len}"><b>${s.id}</b><small>${num(s.len)} m</small></span>`).join('')}</div>
    <ol class="gp-corr-leg">${SEG.map(s => `<li>${disc(s.p)}<span>${s.id}</span><small>${SIG[s.rain]} + ${SIG[s.geo]}</small></li>`).join('')}</ol>
-   <small class="gp-corr-note">${L('Escenario académico del equipo, con datos ficticios.', 'The team’s academic scenario, with fictitious data.')}</small>
+   <small class="gp-corr-note">${L('Escenario de demostración del equipo, con datos ficticios.', 'The team’s demonstration scenario, with fictitious data.')}</small>
   </figure>
  </div>
  <div class="ck-star ck-reveal">
@@ -69,7 +69,7 @@
  <div class="ck-constraints ck-reveal">
   ${threats.map(t => `<span class="ck-chip">${t}</span>`).join('')}
  </div>
- <p class="gp-note ck-reveal">${L('Concepto académico con datos ficticios. No es un sistema oficial de Promigas ni tiene afiliación con la compañía.', 'Academic concept with fictitious data. It is not an official Promigas system and has no affiliation with the company.')}</p>`);
+ <p class="gp-note ck-reveal">${L('Prototipo de competencia con datos ficticios. No es un sistema oficial de Promigas ni tiene afiliación con la compañía.', 'Competition prototype with fictitious data. It is not an official Promigas system and has no affiliation with the company.')}</p>`);
       }
 
       /* ---------------- 02 · Product walkthrough ---------------- */
@@ -109,7 +109,7 @@
       function demo() {
         const ch = [[0, L('Vista general', 'Overview')], [3, L('Exploración de tramos', 'Segment exploration')], [11, L('Mesa de decisiones', 'Decision desk')], [20, L('Comparación de estrategias', 'Strategy comparison')], [24, L('Laboratorio 3D', '3D lab')], [40, L('Informe', 'Report')]];
         return K.section('demo', `${K.head('demo', 'Demo', L('Recorrido completo.', 'Full tour.'), L('Grabación de la aplicación desplegada, organizada por capítulos.', 'Recording of the deployed application, organised in chapters.'))}
- ${K.demo({ src: BASE + 'gp-demo.mp4', poster: BASE + 'gp-demo.webp', label: L('Recorrido completo de GeoPrioriza', 'GeoPrioriza full tour'), chapters: ch, note: L('Video sin audio. Escenario académico con datos ficticios.', 'Video without sound. Academic scenario with fictitious data.') })}`);
+ ${K.demo({ src: BASE + 'gp-demo.mp4', poster: BASE + 'gp-demo.webp', label: L('Recorrido completo de GeoPrioriza', 'GeoPrioriza full tour'), chapters: ch, note: L('Video sin audio. Escenario de demostración con datos ficticios.', 'Video without sound. Demonstration scenario with fictitious data.') })}`);
       }
 
       /* ---------------- 04 · Method: matrix and budget desk ---------------- */
@@ -153,7 +153,7 @@
             { id: 'mx', x: 330, y: 165, w: 220, h: 100, c: 'svc', center: 1, ic: 'filter', t: L('Matriz de prioridad', 'Priority matrix'), d: L('seis niveles · conmutativa', 'six levels · commutative'), i: { h: L('Clasificación', 'Classification'), p: L('Combina los dos semáforos en una prioridad de 1 a 6 con su color. Un valor no reconocido se rechaza en lugar de adivinarse.', 'Combines both signals into a priority from 1 to 6 with its colour. An unrecognised value is rejected rather than guessed.') } },
             { id: 'm3', x: 620, y: 165, w: 220, h: 100, c: 'svc', center: 1, ic: 'receipt', t: L('Catálogo de obras', 'Works catalogue'), d: L('alternativa · cantidad · costo', 'alternative · quantity · cost'), i: { h: L('Módulo 3 · Obras y costos', 'Module 3 · Works and costs'), p: L('Asigna la alternativa preliminar y calcula el costo como cantidad por costo unitario, en pesos enteros. Las familias de estabilización y protección contra socavación quedan sin costo hasta validarse.', 'Assigns the preliminary alternative and computes cost as quantity times unit cost, in whole pesos. Stabilisation and scour-protection families stay unpriced until validated.') } },
             { id: 'm4', x: 910, y: 165, w: 220, h: 100, c: 'focus', center: 1, ic: 'chart', t: L('Priorización', 'Prioritisation'), d: L('plan y justificación', 'plan and justification'), i: { h: L('Módulo 4 · Priorización de inversiones', 'Module 4 · Investment prioritisation'), p: L('Ordena las obras por prioridad, recorre el presupuesto y explica cada decisión, incluida la primera obra que no alcanza y los recursos que faltan.', 'Ranks works by priority, walks through the budget and explains every decision, including the first work that does not fit and the funds it would need.'), li: [L('«Seleccionada en el plan», nunca «aprobada»', '“Selected in the plan”, never “approved”'), L('El monitoreo no consume presupuesto', 'Monitoring does not use budget')] } },
-            { id: 'bud', x: 620, y: 330, w: 220, h: 80, c: 'client', center: 1, ic: 'key', t: L('Presupuesto', 'Budget'), d: L('COP disponibles', 'available COP'), i: { h: L('Restricción presupuestal', 'Budget constraint'), p: L('El comité fija el monto disponible. En el caso académico son $150 M; la mesa de decisiones permite cambiarlo y comparar estrategias.', 'The committee sets the available amount. In the academic case it is COP 150 M; the decision desk lets you change it and compare strategies.') } }
+            { id: 'bud', x: 620, y: 330, w: 220, h: 80, c: 'client', center: 1, ic: 'key', t: L('Presupuesto', 'Budget'), d: L('COP disponibles', 'available COP'), i: { h: L('Restricción presupuestal', 'Budget constraint'), p: L('El comité fija el monto disponible. En el caso de demostración son $150 M; la mesa de decisiones permite cambiarlo y comparar estrategias.', 'The committee sets the available amount. In the demonstration case it is COP 150 M; the decision desk lets you change it and compare strategies.') } }
           ],
           edges: [
             { a: 'm1', b: 'mx', p: [[260, 90], [295, 90], [295, 195], [330, 195]] },
@@ -215,7 +215,7 @@
         const rows = SEG.map(s => { acc += s.cost; return `<tr><td>${disc(s.p)}<b>${s.id}</b></td><td>${num(s.len)} m</td><td>${SIG[s.rain]} + ${SIG[s.geo]}</td><td>${SOL[s.p]}</td><td>${s.cost ? '$' + num(s.cost) : '—'}</td><td>${s.cost ? '$' + num(acc) : '—'}</td><td><span class="gp-st is-${st[s.p][0]}">${st[s.p][1]}</span></td></tr>`; }).join('');
         return K.section('results', `${K.head('results', L('Resultados', 'Results'), L('Tercer lugar entre 28 equipos.', 'Third place among 28 teams.'), L('El reconocimiento de la Solucionatón 10X y un prototipo cuyas cifras están fijadas por pruebas automatizadas.', 'Recognition at Solucionatón 10X, and a prototype whose figures are locked in by automated tests.'))}
  ${K.metrics([['3.º', 0, '', L('lugar entre 28 equipos de distintas universidades', 'place among 28 teams from several universities'), L('Solucionatón 10X', 'Solucionatón 10X'), L('3.º', '3rd')], [248, 0, '', L('pruebas automatizadas superadas en 20 archivos: motor, importación, corredor y páginas', 'automated tests passing across 20 files: engine, import, corridor and pages'), L('Calidad', 'Quality')], [114.3, 1, '', L('millones de COP propuestos para T01 y T02 con un presupuesto de $150 M; saldo de $35,7 M', 'million COP proposed for T01 and T02 with a COP 150 M budget; balance of COP 35.7 M'), L('Caso de estudio', 'Case study')], [6, 0, '', L('tramos sobre 2.930 m, uno por cada nivel de prioridad', 'segments over 2,930 m, one per priority level'), L('Escenario', 'Scenario')]])}
- <div class="gp-case ck-reveal"><h3>${L('Plan de inversión del caso académico', 'Investment plan for the academic case')}</h3>
+ <div class="gp-case ck-reveal"><h3>${L('Plan de inversión del caso de demostración', 'Investment plan for the demonstration case')}</h3>
   <div class="gp-tbl-wrap"><table class="gp-tbl gp-tbl-case"><thead><tr><th>${L('Tramo', 'Segment')}</th><th>${L('Longitud', 'Length')}</th><th>${L('Lluvias + geotecnia', 'Rain + geotechnics')}</th><th>${L('Alternativa', 'Alternative')}</th><th>${L('Costo', 'Cost')}</th><th>${L('Acumulado teórico', 'Running total')}</th><th>${L('Estado con $150 M', 'Status with COP 150 M')}</th></tr></thead><tbody>${rows}</tbody></table></div>
   <p class="gp-cap">${L('Costo de las cinco obras: $281.597.380. Para incorporar T03 en orden se requieren $13.866.820 adicionales. Valores en COP; la cantidad de obra es la longitud del tramo, un supuesto simplificador del ejercicio.', 'Cost of the five works: COP 281,597,380. Adding T03 in order needs COP 13,866,820 more. Values in COP; the quantity of work is the segment length, a simplifying assumption of the exercise.')}</p>
  </div>
