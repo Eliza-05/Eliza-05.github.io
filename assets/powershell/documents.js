@@ -13,7 +13,7 @@ window.PS_DOCS = {
     { id: 'research', es: 'Investigación', en: 'Research' }
   ],
   items: [
-    { id: 'report', category: 'research', format: 'PDF', pages: 18, url: null,
+    { id: 'report', category: 'research', format: 'PDF', pages: 18, url: 'https://drive.google.com/file/d/13b-GxDWZ7EQT7gaJCVlKGIfZm6aMRd8D/view',
       es: ['Informe final', 'Arquitectura, alcance, diseño experimental, resultados de H1 y H2, dificultades, amenazas a la validez y trabajo futuro.'],
       en: ['Final report', 'Architecture, scope, experimental design, H1 and H2 results, difficulties, threats to validity and future work.'] },
     { id: 'deck', category: 'research', format: 'PPTX', pages: 17, url: null,

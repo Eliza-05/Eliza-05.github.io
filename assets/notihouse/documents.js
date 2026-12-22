@@ -5,10 +5,10 @@ window.NH_DOCS = {
     { id: 'pres', es: 'Presentaciones', en: 'Presentations' }
   ],
   items: [
-    { id: 'pdd', category: 'design', format: 'PDF', pages: 39, url: null,
+    { id: 'pdd', category: 'design', format: 'PDF', pages: 39, url: 'https://drive.google.com/file/d/1-kSZfRgpaQZRZIvWpLCGsr1b6u-hMh5u/view',
       es: ['Hito 2 · PDD y SDD v1', 'Proceso AS-IS y TO-BE, reglas de negocio R1–R17, excepciones, KPI, diseño del agente, herramientas, escalación y controles de seguridad.'],
       en: ['Milestone 2 · PDD and SDD v1', 'AS-IS and TO-BE process, business rules R1–R17, exceptions, KPIs, agent design, tools, escalation and security controls.'] },
-    { id: 'final', category: 'pres', format: 'PPTX', pages: 16, url: null,
+    { id: 'final', category: 'pres', format: 'PDF', pages: 15, url: 'https://drive.google.com/file/d/1-43FXToEgqxhf36n_6fkKrCM4TIlDCjF/view',
       es: ['Sustentación final', 'Problema, arquitectura, casos de demostración, pruebas, autonomía, kill switch, modelo financiero y piloto propuesto.'],
       en: ['Final presentation', 'Problem, architecture, demo cases, testing, autonomy, kill switch, financial model and proposed pilot.'] },
     { id: 'summit', category: 'pres', format: 'PPTX', pages: 10, url: null,

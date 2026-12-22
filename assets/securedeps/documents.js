@@ -6,7 +6,7 @@ window.SD_DOCS = {
     { id: 'pres', es: 'Presentación', en: 'Presentation' }
   ],
   items: [
-    { id: 'article', category: 'paper', format: 'PDF', pages: 10, url: null,
+    { id: 'article', category: 'paper', format: 'PDF', pages: 10, url: 'https://drive.google.com/file/d/1V29cM2f0BScVb1LgpQGMm387OOxzVICJ/view',
       es: ['Integración de SCA en pipelines CI/CD', 'Artículo en formato IEEE: marco teórico, arquitectura de cinco workflows, implementación, resultados del ciclo de demostración, limitaciones y trabajo futuro.'],
       en: ['SCA integration in CI/CD pipelines', 'IEEE-format paper: background, the five-workflow architecture, implementation, demo-cycle results, limitations and future work.'] },
     { id: 'network', category: 'tech', format: 'MD', pages: null, url: null,

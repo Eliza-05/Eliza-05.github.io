@@ -5,7 +5,7 @@ window.US_DOCS = {
     { id: 'tech', es: 'Técnico', en: 'Technical' }
   ],
   items: [
-    { id: 'pitch', category: 'pres', format: 'PPTX', pages: 17, url: null,
+    { id: 'pitch', category: 'pres', format: 'PDF', pages: 17, url: 'https://drive.google.com/file/d/1hwbvcL3FzNyP8Z6W4zb9u6PtQM8Xbf2q/view',
       es: ['Presentación final', 'El caso de negocio, la arquitectura de la aplicación, las cuatro tareas con sus resultados y el guion de la demo en vivo.'],
       en: ['Final presentation', 'The business case, the application architecture, the four tasks with their results and the live demo script.'] },
     { id: 'notes', category: 'tech', format: 'MD', pages: null, url: null,
